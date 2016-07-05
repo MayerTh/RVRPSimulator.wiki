@@ -2,9 +2,13 @@ RVRPSimulator is a [discrete event simulator] (https://en.wikipedia.org/wiki/Dis
 Another big benefit of the RVRPSimulator model is the support of **dynamic** and **stochastic** vehicle routing problems.
 
 ## Build and run
+### Requirements
+RVRPSimulator requires JDK version 1.8 or later. The metaheuristics framework [SEREIN] (https://github.com/TobiasUhlig/serein), used in one of the implemented examples, is included within the source. 
+
 
 ## Navigation
 Following navigation, which you also can find on the right side, will help you to guide you through the documentation:
+
 1. [Home] (/MayerTh/RVRPSimulator/wiki/)
 2. [Documentation] (/MayerTh/RVRPSimulator/wiki/Documentation)
    1. [RVRPSimulator model] (/MayerTh/RVRPSimulator/wiki/RVRPSimulator-model)
