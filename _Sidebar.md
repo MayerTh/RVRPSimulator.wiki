@@ -1,7 +1,5 @@
-* 1. test
-
-* Documentation
-** RVRPSimulator model
+1. Documentation
+1.1. RVRPSimulator model
 *** Classification
 *** Network elements
 *** Structural elements
