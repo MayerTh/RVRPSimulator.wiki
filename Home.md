@@ -4,7 +4,7 @@ Another big benefit of the RVRPSimulator model is the support of **dynamic** and
 ## Build and run
 
 ## Navigation
-Following navigation will help you to guide you through the documentation:
+Following navigation, which you also can find on the right side, will help you to guide you through the documentation:
 
 1. [Home] (/MayerTh/RVRPSimulator/wiki/)
 2. [Documentation] (/MayerTh/RVRPSimulator/wiki/Documentation)
