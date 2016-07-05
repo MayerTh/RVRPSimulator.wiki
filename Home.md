@@ -11,7 +11,12 @@ Download the sources, import the following Maven projects and build the parent (
 * vrpsim-parent
 * vrpsim-util
 * vrpsim-visualization
-Note that the sources from vrpsim-examples are not needed to build and run your own simulation.
+
+Note that the sources from vrpsim-examples are not needed to build and run your own simulation. After the successful build you can run the following examples as Java Applications.
+* vrpsim.examples.christofides.VisulizeChristofides#main
+   * adapt static variable workWith [CMT01 - CMT14] to visualize different problem instances published by [Christofides et al. (1997)] (http://archive.numdam.org/ARCHIVE/RO/RO_1976__10_1/RO_1976__10_1_55_0/RO_1976__10_1_55_0.pdf)
+* vrpsim.examples.dynamiccustomer.DynamicCustomer#main
+* vrpsim.examples.simple.Simple#main
 
 ## Navigation
 Following navigation, which you also can find on the right side, will help you to guide you through the documentation:
