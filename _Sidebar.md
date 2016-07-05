@@ -5,4 +5,6 @@
       3. [Structural elements] (/MayerTh/RVRPSimulator/wiki)
       4. [Behaviour elements] (/MayerTh/RVRPSimulator/wiki)
       5. [Solution elements] (/MayerTh/RVRPSimulator/wiki)
+   2. [RVRPSimulator engine] (/MayerTh/RVRPSimulator/wiki)
+2. [Documentation] (/MayerTh/RVRPSimulator/wiki)
 
