@@ -1,13 +1,7 @@
-* Item 1
-* Item 2
-  * Item 2a
-  * Item 2b
-
-
 1. Documentation
-1. 1.1. RVRPSimulator model
-*** Classification
-*** Network elements
-*** Structural elements
-*** Behaviour elements
-*** Solution elements
+    1.1. RVRPSimulator model
+        1.1.1 Classification
+        1.1.2 Network elements
+        1.1.3 Structural elements
+        1.1.4 Behaviour elements
+        1.1.5 Solution elements
