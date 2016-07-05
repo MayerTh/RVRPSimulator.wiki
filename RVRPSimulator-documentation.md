@@ -1,1 +1,0 @@
-For RVRPSimulator documentation please contact [me](mailto:thomas.mayer@unibw.de).
