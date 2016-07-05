@@ -11,4 +11,5 @@
    1. [Create a model] (/MayerTh/RVRPSimulator/wiki/Create-a-model)
    2. [Add solver/optimizer] (/MayerTh/RVRPSimulator/wiki/Add-solver-optimizer)
    3. [Run with visualization] (/MayerTh/RVRPSimulator/wiki/Run-with-visualization)
+4. [Simple example] (/MayerTh/RVRPSimulator/wiki/Simple-example)
 
