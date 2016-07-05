@@ -16,7 +16,7 @@ Note that the sources from vrpsim-examples are not needed to build and run your 
 * vrpsim.examples.christofides.VisulizeChristofides#main
    * adapt static variable workWith [CMT01 - CMT14] to visualize different problem instances published by [Christofides et al. (1997)] (http://archive.numdam.org/ARCHIVE/RO/RO_1976__10_1/RO_1976__10_1_55_0/RO_1976__10_1_55_0.pdf)
 * vrpsim.examples.dynamiccustomer.DynamicCustomer#main
-   * Only a model with Dynamic Customers, which are deploying dynamic demands periodically on an order bord are visualized
+   * Only a model with Dynamic Customers, which are deploying dynamic demands periodically on an order bord is visualized, no vehicles are routed
 * vrpsim.examples.simple.Simple#main
    * Random simple model (you can change seed here for different models) with radom routing
 
