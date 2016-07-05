@@ -6,5 +6,8 @@
       4. [Behaviour elements] (/MayerTh/RVRPSimulator/wiki)
       5. [Solution elements] (/MayerTh/RVRPSimulator/wiki)
    2. [RVRPSimulator engine] (/MayerTh/RVRPSimulator/wiki)
-2. [Documentation] (/MayerTh/RVRPSimulator/wiki)
+2. [Getting started] (/MayerTh/RVRPSimulator/wiki)
+   1. [Create a model] (/MayerTh/RVRPSimulator/wiki)
+   2. [Add solver/optimizer] (/MayerTh/RVRPSimulator/wiki)
+   3. [Run with visualization] (/MayerTh/RVRPSimulator/wiki)
 
