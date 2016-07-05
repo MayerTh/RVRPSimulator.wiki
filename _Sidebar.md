@@ -1,4 +1,4 @@
-1. [Documentation] (/MayerTh/RVRPSimulator/wiki)
+1. [Documentation] (/MayerTh/RVRPSimulator/wiki/Documentation)
    1. [RVRPSimulator model] (/MayerTh/RVRPSimulator/wiki)
       1. [Classification] (/MayerTh/RVRPSimulator/wiki)
       2. [Network elements] (/MayerTh/RVRPSimulator/wiki)
