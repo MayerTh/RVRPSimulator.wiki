@@ -8,6 +8,6 @@
    2. [RVRPSimulator engine] (/MayerTh/RVRPSimulator/wiki/RVRPSimulator-engine)
 2. [Getting started] (/MayerTh/RVRPSimulator/wiki/Getting-started)
    1. [Create a model] (/MayerTh/RVRPSimulator/wiki/Create-a-model)
-   2. [Add solver/optimizer] (/MayerTh/RVRPSimulator/wiki)
+   2. [Add solver/optimizer] (/MayerTh/RVRPSimulator/wiki/Add-solver-optimizer)
    3. [Run with visualization] (/MayerTh/RVRPSimulator/wiki/Run-with-visualization)
 
