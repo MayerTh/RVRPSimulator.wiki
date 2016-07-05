@@ -4,7 +4,7 @@ Another big benefit of the RVRPSimulator model is the support of **dynamic** and
 ## Build and run examples
 ##### Requirements
 RVRPSimulator requires JDK version 1.8 or later and Maven 3.5 or later. The metaheuristics framework [SEREIN] (https://github.com/TobiasUhlig/serein), used in one of the implemented examples, is included within the source. The [VRP-REP instance specification] (http://www.vrp-rep.org), also used in one of the implemented examples, is available in the maven central repository and referenced as Maven dependency.
-##### Download
+##### Download, build and run examples
 Download the sources, import the following Maven projects and build the parent (vrpsim-parent) project.
 * vrpsim-core
 * vrpsim-examples
@@ -16,7 +16,9 @@ Note that the sources from vrpsim-examples are not needed to build and run your 
 * vrpsim.examples.christofides.VisulizeChristofides#main
    * adapt static variable workWith [CMT01 - CMT14] to visualize different problem instances published by [Christofides et al. (1997)] (http://archive.numdam.org/ARCHIVE/RO/RO_1976__10_1/RO_1976__10_1_55_0/RO_1976__10_1_55_0.pdf)
 * vrpsim.examples.dynamiccustomer.DynamicCustomer#main
+   * Only a model with Dynamic Customers, which are deploying dynamic demands periodically on an order bord are visualized
 * vrpsim.examples.simple.Simple#main
+   * Random simple model (you can change seed here for different models) with radom routing
 
 ## Navigation
 Following navigation, which you also can find on the right side, will help you to guide you through the documentation:
