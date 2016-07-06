@@ -17,4 +17,4 @@ Since we would like to run our simulation with the visualization, but dont need 
 
 ![eclipse setup] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/01.setup.PNG)
 
-Lets create the class ´SimpleExample´ in the package `rvrpsimulator.simple.example`. The created class has to extend the class `vrpsim.visualization.Visualisation` and has to implement method `public static void main(String[] args)`.
+Lets create the class ´SimpleExample´ in the package `rvrpsimulator.simple.example`. The created class has to extend the class `vrpsim.visualization.Visualisation` and has to implement method `public static void main(String[] args)`. 
