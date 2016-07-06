@@ -21,7 +21,7 @@ Lets create the class ´SimpleExample´ in the package `rvrpsimulator.simple.exa
 
 ![first launch] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/02.first_launch.PNG)
 
-As you can see after running the application, nothing actually happened, except that you get a friendly reminder, that you have to initialize the Visualization with the `MainProgram`, the `SimulationModel` and a simulation end time from type `ITime`. 
+As you can see after running the application, nothing actually happened, except that you get a friendly reminder, that you have to initialize the Visualization with the `MainProgram`, the `VRPSimulationModel` and a simulation end time from type `ITime`. 
 
     vrpsim.visualization.Visualisation has to be initialized by calling void 
        init(MainProgramm mainProgram, VRPSimulationModel simulationModel, ITime simulationEndTime).
