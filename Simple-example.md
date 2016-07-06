@@ -21,7 +21,15 @@ Lets create the class ´SimpleExample´ in the package `rvrpsimulator.simple.exa
 
 ![first launch] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/02.first_launch.PNG)
 
-As you can see after running the application, nothing actually happened, except that you get a friendly reminder, that you have to initialize the Visualization with the `MainProgram`, the `SimulationModel` and a simulation end time. 
+As you can see after running the application, nothing actually happened, except that you get a friendly reminder, that you have to initialize the Visualization with the `MainProgram`, the `SimulationModel` and a simulation end time from type `ITime`. 
 
     vrpsim.visualization.Visualisation has to be initialized by calling void 
        init(MainProgramm mainProgram, VRPSimulationModel simulationModel, ITime simulationEndTime).
+
+The `MainProgram` and the simulation end time are easy. We can just write the following:
+
+    MainProgramm mainProgram = new MainProgramm();
+    IClock clock = mainProgram.getSimulationClock();
+    ITime simulationEndTime = clock.getCurrentSimulationTime().createTimeFrom(1000.0);
+
+**Note**, that the `MainProgram` is holding the simulation clock following the famouse simulation componant concept from [Law & Kelton] (https://www.amazon.de/Simulation-Modeling-Analysis-Averill-Law/dp/0071255192). 
