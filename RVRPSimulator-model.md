@@ -1,3 +1,3 @@
 Coming soon.
 
-![pic] (../../blob/master/vrpsim-core/uml-model/SimulationElementStructure.png)
+![pic] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-core/uml-model/SimulationElementStructure.png)
