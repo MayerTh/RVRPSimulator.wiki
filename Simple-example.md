@@ -32,4 +32,4 @@ The `MainProgram` and the simulation end time are easy. We can just write the fo
     IClock clock = mainProgram.getSimulationClock();
     ITime simulationEndTime = clock.getCurrentSimulationTime().createTimeFrom(1000.0);
 
-**Note**, that the `MainProgram` is holding the simulation clock following the famouse simulation componant concept from [Law & Kelton] (https://www.amazon.de/Simulation-Modeling-Analysis-Averill-Law/dp/0071255192). 
+**Note**, that the `MainProgram` is holding the simulation clock, folling the famouse simulation component concept from [Law & Kelton] (https://www.amazon.de/Simulation-Modeling-Analysis-Averill-Law/dp/0071255192). The simulation end time from type `ITime` we can generate with the current simulation time and a simple double value. Just like having a sharp look at a watch, understanding the conceot behind and translating my simple understanding of time (double value) into another time concept. 
