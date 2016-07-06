@@ -11,7 +11,7 @@ There are currently two simulation network elements which are implementing the i
      */
      public Double getDistance(Location location1, Location location2);
 
-RVRPSimulator provides `Euclidean2DDistanceFunction` which calculates the euclidean distance between the two given location as implementation of `IDistanceFunction`. `IDistanceFunction` is also a functional interface requiring the implementation of following method. 
+RVRPSimulator provides `Euclidean2DDistanceFunction` which calculates the euclidean distance between the two given location as implementation of `IDistanceFunction`. `ITimeFunction` is also a functional interface requiring the implementation of following method. 
 
      /**
      * Returns a travel time depending on following parameters:
@@ -29,3 +29,5 @@ RVRPSimulator provides `Euclidean2DDistanceFunction` which calculates the euclid
                     IClock clock);
 
 As you can see the time a vehicle is traveling on a way is calculated with the help of the `IDistanceFunction`, the maximum speed of the way and the vehicle (`IVRPSimulationModelStructureElementWithStorageMovable`) itself. **Note** that also a time dependent travel time can be claculated. RVRPSimulator provides `LinearMotionTravelTimeFunction` which calculates the travel time as linar motion between the two location depending on `Math.min(maxWaySpeed, movable.getAverageSpeed())` and `distanceFunction.getDistance(source, target)`, and a `ZeroTravelTimeFunction`.
+
+**Note** that if you would like to calculate your traveling times with the help of the [GoogleMapsAPI] (https://developers.google.com/maps/?hl=en) or any other API, you only have to introduce a new `ITimeFunction` which calls the API and returns the travel time as Double. Attach this GoogleMaps-`ITimeFunction` to your ways and the simulation will run with traveling times calculated by Google. Here it is possible to plugin traffic simulation tool like [SUMO] (http://www.dlr.de/ts/en/desktopdefault.aspx/tabid-9883/16931_read-41000/).
