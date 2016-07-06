@@ -15,4 +15,4 @@ So lets create a new maven prject and add the dependencies to RVRPSimulator in t
 
 Since we would like to run our simulation with the visualization, but dont need any utilities like random structure or network generators, we are including only the core and the visualization. If you are using eclipse, your setup should look shown in following figure.
 
-![eclipse setup] ()
+![eclipse setup] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/01.setup.PNG)
