@@ -19,4 +19,4 @@ Since we would like to run our simulation with the visualization, but dont need 
 
 Lets create the class ´SimpleExample´ in the package `rvrpsimulator.simple.example`. The created class has to extend the class `vrpsim.visualization.Visualisation` and has to implement the standard java entry point method `public static void main(String[] args)`. Since the class `Visualisation` extends the class `Application` from package `javafx.application` we can first try to simply call the method `void launch(String[] args)` from class `Application`, which is the standard entry point for every [JavaFx] (http://docs.oracle.com/javase/8/javafx/get-started-tutorial/hello_world.htm) application. So we code as follows and run our project as Java Application.
 
-![eclipse setup] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/00.first_launch.PNG)
+![first launch] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/02.first_launch.PNG)
