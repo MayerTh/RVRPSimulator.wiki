@@ -1,1 +1,1 @@
-`IVRPSimulationModelNewtorkElements` 
+There are two simulation network elements which are implementing the interface `IVRPSimulationModelNewtorkElements`. With the help of these elements (`IWay` and `INode`) an underlying routing network can be build. The `INode` holds a location and a list of `IWay`. An `IWays` defines a source and a target a maximum driving speed a `IDistanceFunction` and a `ITimeFunction`.
