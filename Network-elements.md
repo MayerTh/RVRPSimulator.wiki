@@ -1,6 +1,6 @@
 There are currently two simulation network elements which are implementing the interface for network elements: `IVRPSimulationModelNewtorkElements`. With the help of these elements (`IWay` and `INode`) an underlying routing network can be build. The `INode` holds a location and a list of `IWay`. An `IWay` defines a **source** and a **target** from type `INode`, a **maximum driving speed**, a `IDistanceFunction`, and a `ITimeFunction`.
 
-`IDistanceFunction` is functional interfaces requiring the implementation of following method. 
+`IDistanceFunction` is a functional interfaces requiring the implementation of the following method. 
 
     /**
      * Returns the distance between the two instances of {@link Location}.
@@ -23,5 +23,9 @@ RVRPSimulator provides `Euclidean2DDistanceFunction` which calculates the euclid
      * @param movable
      * @return
      */
-     public Double getTravelTime(Location source, Location destination, IDistanceFunction distanceFunction, 
-          Double maxWaySpeed, IVRPSimulationModelStructureElementWithStorageMovable movable, IClock clock);
+     public Double getTravelTime(Location source, Location destination, 
+          IDistanceFunction distanceFunction, Double maxWaySpeed, 
+               IVRPSimulationModelStructureElementWithStorageMovable movable, 
+                    IClock clock);
+
+As you can see the time a vehicle is traveling on a way is calculated with the help of the `IDistanceFunction`, the maximum speed of the way and the vehicle (`IVRPSimulationModelStructureElementWithStorageMovable`) itself. **Note** that also a time dependent travel time can be claculated. RVRPSimulator provides `LinearMotionTravelTimeFunction` which calculates the travel time as linar motion between the two location depending on `Math.min(maxWaySpeed, movable.getAverageSpeed())` and `distanceFunction.getDistance(source, target)`, and a `ZeroTravelTimeFunction`.
