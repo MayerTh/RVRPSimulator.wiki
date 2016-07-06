@@ -20,6 +20,8 @@ Note that the sources of vrpsim-examples are not needed to build and run your ow
 * vrpsim.examples.simple.Simple#main
    * Random simple model (you can change seed here for different models) with radom routing
 
+If you would like to start straigt without reading the complete documentation, have a look at the [simple example] (https://github.com/MayerTh/RVRPSimulator/wiki/Simple-example).
+
 ## Navigation
 Following navigation, which you also can find on the right side, will help you to guide you through the documentation:
 
