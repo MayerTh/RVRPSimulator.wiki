@@ -183,12 +183,14 @@ public class SimpleModelGenerator {
 	}
 
     private Structure getStructure(Network network) {
+        // Empty lists
         List<IDepot> depots = new ArrayList<IDepot>();
-	List<ICustomer> customers = new ArrayList<ICustomer>();
-	List<IVehicle> vehicles = new ArrayList<IVehicle>();
-	List<IDriver> drivers = new ArrayList<IDriver>();
-	List<IOccasionalDriver> occasionalDrivers = new ArrayList<IOccasionalDriver>();
-	return new Structure(storableParameters, depots, customers, vehicles, drivers, occasionalDrivers);
+        List<ICustomer> customers = new ArrayList<ICustomer>();
+        List<IVehicle> vehicles = new ArrayList<IVehicle>();
+        List<IDriver> drivers = new ArrayList<IDriver>();
+        List<IOccasionalDriver> occasionalDrivers = new ArrayList<IOccasionalDriver>();
+        // Return the empty structure
+        return new Structure(storableParameters, depots, customers, vehicles, drivers, occasionalDrivers);
     }
 
     private Network getNetwork() { 
@@ -196,3 +198,6 @@ public class SimpleModelGenerator {
     }
 }
 ´´´
+So let's run our project as Java Application again, we should see our generated Network now.
+
+![First network visualization] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/04.network_visu.png)
