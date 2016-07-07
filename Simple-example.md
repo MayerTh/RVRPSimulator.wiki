@@ -78,7 +78,7 @@ So for the network representation we only have to create a list of `INode` and a
     // Creating the node, the z coordinate of the location is 0.
     INode node1 = new DefaultNode(parameters1, new Location(10, 50, 0));
 ```
-The constructor of `DeafultWay` requires a few more parameters. Beside others we have to define a time and a distance function. RVRPSimulator provides also default implementations for these function. See the section [Network elements] () to get a closer look at what possibilities these functions are offering. So lets create ways like this:
+The constructor of `DeafultWay` requires a few more parameters. Beside others we have to define a time and a distance function. RVRPSimulator provides also default implementations for these function. See the section [Network elements] (https://github.com/MayerTh/RVRPSimulator/wiki/Network-elements) to get a closer look at what possibilities these functions are offering. So lets create ways like this:
 ```java
     VRPSimulationModelElementParameters para = new VRPSimulationModelElementParameters(wayCounter++ + "", 1);
     ITimeFunction travelTimeFunction = new LinearMotionTravelTimeFunction();
@@ -87,4 +87,50 @@ The constructor of `DeafultWay` requires a few more parameters. Beside others we
     INode source = node_1;
     INode target = node_2;
     IWay way = new DefaultWay(para, travelTimeFunction, source, target, distanceFunction, maxSpeed);
+```
+**NOTE**, that `maxSpeed` is a physical value which unit is depending on a time and a distance. It is in your responsibility, to model conistent units through the whole simulation model (remember e.g. the simulation end time, the coordinates for the nodes and the distance function). For our example, the code for generating the complete network with all nodes and all ways looks like follows. **Note**, that I created the method  `getNetwork()` to generate the network within the class `SimpleModelGenerator`.
+```java
+    private Network getNetwork() {
+        List<INode> nodes = new ArrayList<INode>();
+        VRPSimulationModelElementParameters parameters1 = new VRPSimulationModelElementParameters("Node1", 1);
+        INode node1 = new DefaultNode(parameters1, new Location(10, 50, 0));
+	nodes.add(node1);
+
+	VRPSimulationModelElementParameters parameters2 = new VRPSimulationModelElementParameters("Node2", 1);
+	INode node2 = new DefaultNode(parameters2, new Location(50, 50, 0));
+	nodes.add(node2);
+
+	VRPSimulationModelElementParameters parameters3 = new VRPSimulationModelElementParameters("Node3", 1);
+	INode node3 = new DefaultNode(parameters3, new Location(10, 10, 0));
+	nodes.add(node3);
+
+	VRPSimulationModelElementParameters parameters4 = new VRPSimulationModelElementParameters("Node4", 1);
+	INode node4 = new DefaultNode(parameters4, new Location(50, 10, 0));
+	nodes.add(node4);
+
+	VRPSimulationModelElementParameters parameters5 = new VRPSimulationModelElementParameters("Node5", 1);
+	INode node5 = new DefaultNode(parameters5, new Location(30, 30, 0));
+	nodes.add(node5);
+
+	List<IWay> ways = new ArrayList<IWay>();
+	int wayCounter = 1;
+	for (INode node_1 : nodes) {
+		for (INode node_2 : nodes) {
+			if (!node_1.equals(node_2)) {
+				VRPSimulationModelElementParameters para = new VRPSimulationModelElementParameters(
+							wayCounter++ + "", 1);
+				ITimeFunction travelTimeFunction = new LinearMotionTravelTimeFunction();
+				IDistanceFunction distanceFunction = new Euclidean2DDistanceFunction();
+				double maxSpeed = 50.0;
+				INode source = node_1;
+				INode target = node_2;
+				IWay way = new DefaultWay(para, travelTimeFunction, source, target, distanceFunction, maxSpeed);
+				ways.add(way);
+			}
+		}
+	}
+
+	Network network = new Network(nodes, ways);
+	return network;
+}
 ```
