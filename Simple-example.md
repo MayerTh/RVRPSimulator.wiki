@@ -38,13 +38,13 @@ The `MainProgram`, which represents the simulator engine, and the simulation end
 ```
 **Note**, that the `MainProgram` is holding the simulation clock. The RVRPSimulator implementation is following the simulation component concept from [Law & Kelton] (https://www.amazon.de/Simulation-Modeling-Analysis-Averill-Law/dp/0071255192). The simulation end time from type `ITime`, we can generate with the current simulation time and a simple double value. In gerneral the unit of the time is not important, it can be minutes or hours or even days, months, years. The important part is, that we use the same unit during the whole simulation model generating process. 
 
-The creation of the `VRPSimulationModel` is a bit more difficult, we have to define there the network, the VRP structure, means all vehicles, customers, depots, and so on. And finally we also have to define the behaviour of the structure elements. So lets create a new class named `SimpleModelGenerator` and add the following public method.
+The creation of the `VRPSimulationModel` is a bit more difficult, we have to define the network, the VRP structure, means all vehicles, customers, depots, and so on. And finally we also have to define the behaviour of the structure elements. So lets create a new class named `SimpleModelGenerator` and add the following public method.
 ```java
     public VRPSimulationModel getSimulationModel() {
         return null;
     }
 ```
-In our main method we add the code for instantiating the new class, the `VRPSimulationModel`, initializing and launching the visualization. We are done with the source code from the main method already. The code should now look like following:
+In our main method we add the code for instantiating the new class `VRPSimulationModel`, we initialize and launch the visualization. We are done with the source code from the main method already. The code should now look like following:
 ```java
     public static void main(String[] args) {
        
@@ -62,5 +62,7 @@ In our main method we add the code for instantiating the new class, the `VRPSimu
 		
     }
 ```
-
 ## The simulation model
+As mentioned, the creation of the VRPSimulationModel is a bit more difficult, we have to define the network, the VRP structure, means all vehicles, customers, depots, and so on. And finally we also have to define the behaviour of the structure elements. So lets start with defining the network. Following figure shows the network we would like to create. **Note** that we will create direct ways between all five nodes. 
+
+![first launch] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/03.network.png)
