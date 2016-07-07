@@ -3,7 +3,7 @@ Another big benefit of the RVRPSimulator model is the support of **dynamic** and
 
 ## Build and run examples
 ##### Requirements
-RVRPSimulator requires JDK version 1.8 or later and Maven 3.5 or later. The metaheuristics framework [SEREIN] (https://github.com/TobiasUhlig/serein), used in one of the implemented examples, is included within the source. The [VRP-REP instance specification] (http://www.vrp-rep.org), also used in one of the implemented examples, is available in the maven central repository and referenced as Maven dependency.
+RVRPSimulator requires JDK version 1.8 or later and Maven 3.3.3. If you work with a current version of [Eclipse] (http://www.eclipse.org/), you only have to make sure that you JDK version is is up to date. Eclipse comes with an embedded Maven, which is feasible to build RVRPSimulator.  The metaheuristics framework [SEREIN] (https://github.com/TobiasUhlig/serein), used in one of the implemented examples, is included within the source. The [VRP-REP instance specification] (http://www.vrp-rep.org), also used in one of the implemented examples, is available in the maven central repository and referenced as Maven dependency.
 ##### Download, build and run examples
 Download the sources and build the parent (vrpsim-parent) via maven. If you use for example eclipse, import the downloaded projects into your workspace via Import Existing Maven Projects and use to build the embedded maven.
 * vrpsim-core
