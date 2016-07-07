@@ -62,7 +62,7 @@ In our main method we add the code for instantiating the new class `VRPSimulatio
 		
     }
 ```
-## The simulation model
+## The simulation model - network
 As mentioned, the creation of the VRPSimulationModel is a bit more difficult, we have to define the network, the VRP structure, means all vehicles, customers, depots, and so on. And finally we also have to define the behaviour of the structure elements. So lets start with defining the network. Following figure shows the network we would like to create. **Note** that we will create direct ways between all five nodes. 
 
 ![first launch] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/03.network.png)
@@ -88,7 +88,7 @@ The constructor of `DeafultWay` requires a few more parameters. Beside others we
     INode target = node_2;
     IWay way = new DefaultWay(para, travelTimeFunction, source, target, distanceFunction, maxSpeed);
 ```
-**NOTE**, that `maxSpeed` is a physical value which unit is depending on a time and a distance. It is in your responsibility, to model consistent units through the whole simulation model (remember e.g. the simulation end time, the coordinates for the nodes and the distance function). For our example, the code for generating the complete network with all nodes and all ways looks like follows. **Note**, that I created the method  `getNetwork()` to generate the network within the class `SimpleModelGenerator`.
+**NOTE**, that `maxSpeed` is a physical value which unit is depending on a time and a distance. It is in your responsibility, to model consistent units (remember e.g. the simulation end time, the coordinates for the nodes and the distance function). For our example, the code for generating the complete network with all nodes and all ways looks like follows. **Note**, that I created the method  `getNetwork()` to generate the network within the class `SimpleModelGenerator`.
 ```java
 private Network getNetwork() {
     List<INode> nodes = new ArrayList<INode>();
