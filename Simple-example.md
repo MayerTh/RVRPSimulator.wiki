@@ -2,7 +2,7 @@ After building the maven project vrpsim-parent with the [maven goal] (https://ma
 
 ## Setup our project
 
-So lets create a new maven prject and add the dependencies to RVRPSimulator in the POM as follows.
+So let's create a new maven prject and add the dependencies to RVRPSimulator in the POM as follows.
 ```xml
     <dependency>
         <groupId>de.terministic</groupId>
@@ -21,7 +21,7 @@ Since we would like to run our simulation with the visualization, but dont need 
 
 ## Main method
 
-Lets create the class ´SimpleExample´ in the package `rvrpsimulator.simple.example`. The created class has to extend the class `vrpsim.visualization.Visualisation` and has to implement the standard java entry point method `public static void main(String[] args)`. Since the class `Visualisation` extends the class `Application` from package `javafx.application` we can first try to simply call the method `void launch(String[] args)` from class `Application`, which is the standard entry point for every [JavaFx] (http://docs.oracle.com/javase/8/javafx/get-started-tutorial/hello_world.htm) application. So we code as follows and run our project as Java Application.
+Let's create the class ´SimpleExample´ in the package `rvrpsimulator.simple.example`. The created class has to extend the class `vrpsim.visualization.Visualisation` and has to implement the standard java entry point method `public static void main(String[] args)`. Since the class `Visualisation` extends the class `Application` from package `javafx.application` we can first try to simply call the method `void launch(String[] args)` from class `Application`, which is the standard entry point for every [JavaFx] (http://docs.oracle.com/javase/8/javafx/get-started-tutorial/hello_world.htm) application. So we code as follows and run our project as Java Application.
 
 ![first launch] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/02.first_launch.PNG)
 
@@ -38,7 +38,7 @@ The `MainProgram`, which represents the simulator engine, and the simulation end
 ```
 **Note**, that the `MainProgram` is holding the simulation clock. The RVRPSimulator implementation is following the simulation component concept from [Law & Kelton] (https://www.amazon.de/Simulation-Modeling-Analysis-Averill-Law/dp/0071255192). The simulation end time from type `ITime`, we can generate with the current simulation time and a simple double value. In gerneral the unit of the time is not important, it can be minutes or hours or even days, months, years. The important part is, that we use the same unit during the whole simulation model generating process. 
 
-The creation of the `VRPSimulationModel` is a bit more difficult, we have to define the network, the VRP structure, means all vehicles, customers, depots, and so on. And finally we also have to define the behaviour of the structure elements. So lets create a new class named `SimpleModelGenerator` and add the following public method.
+The creation of the `VRPSimulationModel` is a bit more difficult, we have to define the network, the VRP structure, means all vehicles, customers, depots, and so on. And finally we also have to define the behaviour of the structure elements. So let's create a new class named `SimpleModelGenerator` and add the following public method.
 ```java
     public VRPSimulationModel getSimulationModel() {
         return null;
@@ -63,7 +63,7 @@ In our main method we add the code for instantiating the new class `VRPSimulatio
     }
 ```
 ## The simulation model - network
-As mentioned, the creation of the VRPSimulationModel is a bit more difficult, we have to define the network, the VRP structure, means all vehicles, customers, depots, and so on. And finally we also have to define the behaviour of the structure elements. So lets start with defining the network. Following figure shows the network we would like to create. **Note** that we will create direct ways between all five nodes. 
+As mentioned, the creation of the VRPSimulationModel is a bit more difficult, we have to define the network, the VRP structure, means all vehicles, customers, depots, and so on. And finally we also have to define the behaviour of the structure elements. So let's start with defining the network. Following figure shows the network we would like to create. **Note** that we will create direct ways between all five nodes. 
 
 ![first launch] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/03.network.png)
 
@@ -71,14 +71,14 @@ The vehicle routing problem network is represented with the class `Network`, whi
 ```java
     public Network(final List<INode> nodes, final List<IWay> ways) { ... }
 ```
-So for the network representation we only have to create a list of `INode` and a list of `IWay`. **Note**, that we will use the standard implementations of these interfaces, which are `DefaultNode` and `DefaultWay`. The constructor of a `DefaultNode` only requires parameters from type `VRPSimulationModelElementParameters`, which every simultion model elements needs and a location. So lets create nodes like follows:
+So for the network representation we only have to create a list of `INode` and a list of `IWay`. **Note**, that we will use the standard implementations of these interfaces, which are `DefaultNode` and `DefaultWay`. The constructor of a `DefaultNode` only requires parameters from type `VRPSimulationModelElementParameters`, which every simultion model elements needs and a location. So let's create nodes like follows:
 ```java
     // Creating the parameters with an id and a priority.
     VRPSimulationModelElementParameters parameters1 = new VRPSimulationModelElementParameters("Node1", 1);
     // Creating the node, the z coordinate of the location is 0.
     INode node1 = new DefaultNode(parameters1, new Location(10, 50, 0));
 ```
-The constructor of `DeafultWay` requires a few more parameters. Beside others we have to define a time and a distance function. RVRPSimulator provides also default implementations for these function. See the section [Network elements] (https://github.com/MayerTh/RVRPSimulator/wiki/Network-elements) to get a closer look at what possibilities these functions are offering. So lets create ways like this:
+The constructor of `DeafultWay` requires a few more parameters. Beside others we have to define a time and a distance function. RVRPSimulator provides also default implementations for these function. See the section [Network elements] (https://github.com/MayerTh/RVRPSimulator/wiki/Network-elements) to get a closer look at what possibilities these functions are offering. So let's create ways like this:
 ```java
     VRPSimulationModelElementParameters para = new VRPSimulationModelElementParameters(wayCounter++ + "", 1);
     ITimeFunction travelTimeFunction = new LinearMotionTravelTimeFunction();
@@ -134,3 +134,32 @@ private Network getNetwork() {
 	return network;
 }
 ```
+## The simulation model - structure
+Before we can start our application again to visulize our created model network we have to create an empty [structure] (https://github.com/MayerTh/RVRPSimulator/wiki/Structure-elements), to build a complete simulation model, which we need for the initialization of the `Visualization`. The complete structure is represented with the RVRPSimulator class `Structure`. The constructor from `Structure` looks like following:
+
+```java
+    /**
+     * @param storableParameters - available goods
+     * @param depots - available depots
+     * @param customers - available customer
+     * @param vehicles - available vehicle
+     * @param drivers - available driver
+     * @param occasionalDrivers - available occasional driver
+     */
+     public Structure(StorableParameters storableParameters, List<IDepot> depots, List<ICustomer> customers,
+         List<IVehicle> vehicles, List<IDriver> drivers, List<IOccasionalDriver> occasionalDrivers)
+```
+
+As you can see, to create the structure of our simulation model we have to define all structure elements existing in our problem to simulate. But let's concentrate on these `StorableParameters` frist. `StorableParameters` are characterizing any `IStorable` existing. An `IStorable` is the representation of a good transported in our system. Let's have a look at following code:
+
+```java
+     private final CanStoreType canStoreType = new CanStoreType("carton"); //1
+     private final StorableType storableType = new StorableType("pizza", canStoreType); //2
+
+     private final String capacityUnit = "piece"; //3
+     private final Capacity singleCapacity = new Capacity(capacityUnit, 1.0); //4
+     private final StorableParameters storableParameters = 
+         new StorableParameters(1, singleCapacity, storableType); //5
+```
+
+In the first line we are creating a `CanStoreType` with the string "carton". An `CanStoreType` is the type of an instance of `ICanStore`. For example a `Compartment` implements `ICanStore`. **But why we need a type for something where I can put things in here?** This question is answered with the second line of code. In this line a `StorableType` is created, also with a string (here "pizza") and the "CanStoreType". That means we define here, which type of good can be stored in which type of storable. So in this example we define, that we have "cartons" where we can store "pizzas" inside. What is if we would like to transport our "pizzas" not only in "cartons"? Therefor `StorableType` provides following constructor: `public StorableType(String id, List<CanStoreType> canStoreTypes)`. RVRPSimulator model supports also several `StorableParameters`, but you can read more about this in the [documentation] (https://github.com/MayerTh/RVRPSimulator/wiki/Structure-elements). Line 3, 4 and 5 are defining a `Capacity` where RVRPSimulator engine can calculate with, and finally the `StorableParameters`. 
