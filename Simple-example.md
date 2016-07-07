@@ -211,4 +211,4 @@ By clicking on a node, an movable popup opens, which shows details for the node.
 
 ![First network visualization] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/04.network_visu_2.png)
 
-But currently there are no details. So let's create the rest of the structure. 
+But currently there are no details. So let's create the rest of the structure. The plan is to define customers for each node 1,2,3,4 and a depot at node 5. Additionally we define a vehicle and a driver based at node 5. 
