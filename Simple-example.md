@@ -69,6 +69,22 @@ As mentioned, the creation of the VRPSimulationModel is a bit more difficult, we
 
 The vehicle routing problem network is represented with the class `Network`, which has the following constructor.
 ```java
-   public Network(final List<INode> nodes, final List<IWay> ways) { ... }
+    public Network(final List<INode> nodes, final List<IWay> ways) { ... }
 ```
-So for the network representation we only have to create a list of `INode` and a list of `IWay`. **Note**, that we will use the standard implementations of these interfaces, which are `DefaultNode` and `DefaultWay`. 
+So for the network representation we only have to create a list of `INode` and a list of `IWay`. **Note**, that we will use the standard implementations of these interfaces, which are `DefaultNode` and `DefaultWay`. The constructor of a `DefaultNode` only requires parameters from type `VRPSimulationModelElementParameters`, which every simultion model elements needs and a location. So lets create nodes like follows:
+```java
+    // Creating the parameters with an id and a priority.
+    VRPSimulationModelElementParameters parameters1 = new VRPSimulationModelElementParameters("Node1", 1);
+    // Creating the node, the z coordinate of the location is 0.
+    INode node1 = new DefaultNode(parameters1, new Location(10, 50, 0));
+```
+The constructor of `DeafultWay` requires a few more parameters. Beside others we have to define a time and a distance function. RVRPSimulator provides also default implementations for these function. See the section [Network elements] () to get a closer look at what possibilities these functions are offering. So lets create ways like this:
+```java
+    VRPSimulationModelElementParameters para = new VRPSimulationModelElementParameters(wayCounter++ + "", 1);
+    ITimeFunction travelTimeFunction = new LinearMotionTravelTimeFunction();
+    IDistanceFunction distanceFunction = new Euclidean2DDistanceFunction();
+    double maxSpeed = 50.0;
+    INode source = node_1;
+    INode target = node_2;
+    IWay way = new DefaultWay(para, travelTimeFunction, source, target, distanceFunction, maxSpeed);
+```
