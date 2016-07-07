@@ -27,21 +27,21 @@ As you can see after running the application, nothing actually happened, except 
        init(MainProgramm mainProgram, VRPSimulationModel simulationModel, ITime simulationEndTime).
 
 The `MainProgram`, which represents the simulator engine, and the simulation end time are easy. We can just write the following:
-
+```java
     MainProgramm mainProgram = new MainProgramm();
     IClock clock = mainProgram.getSimulationClock();
     ITime simulationEndTime = clock.getCurrentSimulationTime().createTimeFrom(1000.0);
-
+```
 **Note**, that the `MainProgram` is holding the simulation clock. The RVRPSimulator implementation is following the simulation component concept from [Law & Kelton] (https://www.amazon.de/Simulation-Modeling-Analysis-Averill-Law/dp/0071255192). The simulation end time from type `ITime`, we can generate with the current simulation time and a simple double value. In gerneral the unit of the time is not important, it can be minutes or hours or even days, months, years. The important part is, that we use the same unit during the whole simulation model generating process. 
 
 The creation of the `VRPSimulationModel` is a bit more difficult, we have to define there the network, the VRP structure, means all vehicles, customers, depots, and so on. And finally we also have to define the behaviour of the structure elements. So lets create a new class named `SimpleModelGenerator` and add the following public method.
-
+```java
     public VRPSimulationModel getSimulationModel() {
         return null;
     }
-
+```
 In our main method we add the code for instantiating the new class, calling and getting the `VRPSimulationModel`, initializing and launching the visualization. The source code from the main method should now look like following:
-
+```java
     public static void main(String[] args) {
        
         // Creating the mode, the simulation end time from a double value and the
@@ -57,3 +57,4 @@ In our main method we add the code for instantiating the new class, calling and 
         launch(args);
 		
     }
+```
