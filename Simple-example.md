@@ -66,3 +66,9 @@ In our main method we add the code for instantiating the new class `VRPSimulatio
 As mentioned, the creation of the VRPSimulationModel is a bit more difficult, we have to define the network, the VRP structure, means all vehicles, customers, depots, and so on. And finally we also have to define the behaviour of the structure elements. So lets start with defining the network. Following figure shows the network we would like to create. **Note** that we will create direct ways between all five nodes. 
 
 ![first launch] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/03.network.png)
+
+The vehicle routing problem network is represented with the class `Network`, which has the following constructor.
+```java
+   public Network(final List<INode> nodes, final List<IWay> ways) { ... }
+```
+So for the network representation we only have to create a list of `INode` and a list of `IWay`. **Note**, that we will use the standard implementations of these interfaces, which are `DefaultNode` and `DefaultWay`. 
