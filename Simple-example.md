@@ -1,5 +1,7 @@
 After building the maven project vrpsim-parent with the [maven goal] (https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html) `install`, all sources are build and pushed in the local maven repository so that we can use the artifacts for our first simple example project. 
 
+## Setup our project
+
 So lets create a new maven prject and add the dependencies to RVRPSimulator in the POM as follows.
 ```xml
     <dependency>
@@ -16,6 +18,8 @@ So lets create a new maven prject and add the dependencies to RVRPSimulator in t
 Since we would like to run our simulation with the visualization, but dont need any utilities like random structure or network generators, we are including only the core and the visualization. If you are using eclipse, your setup should look like in following figure.
 
 ![eclipse setup] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/01.setup.PNG)
+
+## Main method
 
 Lets create the class ´SimpleExample´ in the package `rvrpsimulator.simple.example`. The created class has to extend the class `vrpsim.visualization.Visualisation` and has to implement the standard java entry point method `public static void main(String[] args)`. Since the class `Visualisation` extends the class `Application` from package `javafx.application` we can first try to simply call the method `void launch(String[] args)` from class `Application`, which is the standard entry point for every [JavaFx] (http://docs.oracle.com/javase/8/javafx/get-started-tutorial/hello_world.htm) application. So we code as follows and run our project as Java Application.
 
@@ -40,11 +44,11 @@ The creation of the `VRPSimulationModel` is a bit more difficult, we have to def
         return null;
     }
 ```
-In our main method we add the code for instantiating the new class, calling and getting the `VRPSimulationModel`, initializing and launching the visualization. The source code from the main method should now look like following:
+In our main method we add the code for instantiating the new class, the `VRPSimulationModel`, initializing and launching the visualization. We are done with the source code from the main method already. The code should now look like following:
 ```java
     public static void main(String[] args) {
        
-        // Creating the mode, the simulation end time from a double value and the
+        // Creating the main program, the simulation end time from a double value and the
         // model with our helper class.
         MainProgramm mainProgram = new MainProgramm();
         IClock clock = mainProgram.getSimulationClock();
@@ -58,3 +62,5 @@ In our main method we add the code for instantiating the new class, calling and 
 		
     }
 ```
+
+## The simulation model
