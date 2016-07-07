@@ -21,15 +21,39 @@ Lets create the class ´SimpleExample´ in the package `rvrpsimulator.simple.exa
 
 ![first launch] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/02.first_launch.PNG)
 
-As you can see after running the application, nothing actually happened, except that you get a friendly reminder, that you have to initialize the Visualization with the `MainProgram`, the `VRPSimulationModel` and a simulation end time from type `ITime`. 
+As you can see after running the application, nothing actually happened, except that you get a friendly reminder, that you have to initialize the Visualization with the `MainProgram`, the `VRPSimulationModel` and a simulation end time from type `ITime` (also in the log file). 
 
     vrpsim.visualization.Visualisation has to be initialized by calling void 
        init(MainProgramm mainProgram, VRPSimulationModel simulationModel, ITime simulationEndTime).
 
-The `MainProgram` and the simulation end time are easy. We can just write the following:
+The `MainProgram`, which represents the simulator engine, and the simulation end time are easy. We can just write the following:
 
     MainProgramm mainProgram = new MainProgramm();
     IClock clock = mainProgram.getSimulationClock();
     ITime simulationEndTime = clock.getCurrentSimulationTime().createTimeFrom(1000.0);
 
-**Note**, that the `MainProgram` is holding the simulation clock, folling the famouse simulation component concept from [Law & Kelton] (https://www.amazon.de/Simulation-Modeling-Analysis-Averill-Law/dp/0071255192). The simulation end time from type `ITime` we can generate with the current simulation time and a simple double value. Just like having a sharp look at a watch, understanding the conceot behind and translating my simple understanding of time (double value) into another time concept. 
+**Note**, that the `MainProgram` is holding the simulation clock. The RVRPSimulator implementation is following the simulation component concept from [Law & Kelton] (https://www.amazon.de/Simulation-Modeling-Analysis-Averill-Law/dp/0071255192). The simulation end time from type `ITime`, we can generate with the current simulation time and a simple double value. In gerneral the unit of the time is not important, it can be minutes or hours or even days, months, years. The important part is, that we use the same unit during the whole simulation model generating process. 
+
+The creation of the `VRPSimulationModel` is a bit more difficult, we have to define there the network, the VRP structure, means all vehicles, customers, depots, and so on. And finally we also have to define the behaviour of the structure elements. So lets create a new class named `SimpleModelGenerator` and add the following public method.
+
+    public VRPSimulationModel getSimulationModel() {
+        return null;
+    }
+
+In our main method we add the code for instantiating the new class, calling and getting the `VRPSimulationModel`, initializing and launching the visualization. The source code from the main method should now look like following:
+
+    public static void main(String[] args) {
+       
+        // Creating the mode, the simulation end time from a double value and the
+        // model with our helper class.
+        MainProgramm mainProgram = new MainProgramm();
+        IClock clock = mainProgram.getSimulationClock();
+        ITime simulationEndTime = clock.getCurrentSimulationTime().createTimeFrom(1000.0);
+        VRPSimulationModel model = new SimpleModelGenerator().getSimulationModel();
+
+        // Initialize the visualization.
+        init(mainProgram, model, simulationEndTime);
+        // Launch the visualization.
+        launch(args);
+		
+    }
