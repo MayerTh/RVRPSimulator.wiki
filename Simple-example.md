@@ -203,3 +203,12 @@ public class SimpleModelGenerator {
 So let's run our project as Java Application again, we should see our generated Network now.
 
 ![First network visualization] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/04.network_visu.png)
+
+![It's something!] (http://i3.kym-cdn.com/photos/images/original/000/114/139/tumblr_lgedv2Vtt21qf4x93o1_40020110725-22047-38imqt.jpg)
+
+By clicking on a node, an movable popup opens, which shows details for the node. 
+
+
+![First network visualization] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/04.network_visu_2.png)
+
+But currently there are no details. So let's create the rest of the structure. 
