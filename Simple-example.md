@@ -1,7 +1,7 @@
 After building the maven project vrpsim-parent with the [maven goal] (https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html) `install`, all sources are build and pushed in the local maven repository so that we can use the artifacts for our first simple example project. 
 
 So lets create a new maven prject and add the dependencies to RVRPSimulator in the POM as follows.
-
+```xml
     <dependency>
         <groupId>de.terministic</groupId>
         <artifactId>vrpsim-core</artifactId>
