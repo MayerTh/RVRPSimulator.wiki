@@ -162,4 +162,37 @@ As you can see, to create the structure of our simulation model we have to defin
          new StorableParameters(1, singleCapacity, storableType); //5
 ```
 
-In the first line we are creating a `CanStoreType` with the string "carton". An `CanStoreType` is the type of an instance of `ICanStore`. For example a `Compartment` implements `ICanStore`. **But why we need a type for something where I can put things in here?** This question is answered with the second line of code. In this line a `StorableType` is created, also with a string (here "pizza") and the "CanStoreType". That means we define here, which type of good can be stored in which type of storable. So in this example we define, that we have "cartons" where we can store "pizzas" inside. What is if we would like to transport our "pizzas" not only in "cartons"? Therefor `StorableType` provides following constructor: `public StorableType(String id, List<CanStoreType> canStoreTypes)`. RVRPSimulator model supports also several `StorableParameters`, but you can read more about this in the [documentation] (https://github.com/MayerTh/RVRPSimulator/wiki/Structure-elements). Line 3, 4 and 5 are defining a `Capacity` where RVRPSimulator engine can calculate with, and finally the `StorableParameters`. 
+In the first line we are creating a `CanStoreType` with the string "carton". An `CanStoreType` is the type of an instance of `ICanStore`. For example a `Compartment` implements `ICanStore`. **But why we need a type for something where I can put things in here?** This question is answered with the second line of code. In this line a `StorableType` is created, also with a string (here "pizza") and the "CanStoreType". That means we define here, which type of good can be stored in which type of storage. So in this example we define, that we have "cartons" where we can store "pizzas" inside. What is if we would like to transport our "pizzas" not only in "cartons"? Therefore `StorableType` provides following constructor: `public StorableType(String id, List<CanStoreType> canStoreTypes)`. RVRPSimulator model supports also several `StorableParameters`, but you can read more about this in the [documentation] (https://github.com/MayerTh/RVRPSimulator/wiki/Structure-elements). Line 3, 4 and 5 are defining a `Capacity` where RVRPSimulator engine can calculate with, and finally the `StorableParameters`. Let's create the method `getStructure(Network network)` in the class `SimpleModelGenerator` and generate an empty structure with the defined storable parameters. The code of the class `SimpleModelGenerator` looks now like following:
+```java
+public class SimpleModelGenerator {
+     private final CanStoreType canStoreType = new CanStoreType("carton"); //1
+     private final StorableType storableType = new StorableType("pizza", canStoreType); //2
+
+     private final String capacityUnit = "piece"; //3
+     private final Capacity singleCapacity = new Capacity(capacityUnit, 1.0); //4
+     private final StorableParameters storableParameters = 
+         new StorableParameters(1, singleCapacity, storableType); //5
+
+    public VRPSimulationModel getSimulationModel() {
+        VRPSimulationModelParameters vrpSimulationModelParameters = 
+                new VRPSimulationModelParameters("Simple Example", "Owner");
+        Network network = getNetwork();
+        Structure structure = getStructure(network);
+        VRPSimulationModel model = new VRPSimulationModel(vrpSimulationModelParameters, structure, network);
+		return model;
+	}
+
+    private Structure getStructure(Network network) {
+        List<IDepot> depots = new ArrayList<IDepot>();
+	List<ICustomer> customers = new ArrayList<ICustomer>();
+	List<IVehicle> vehicles = new ArrayList<IVehicle>();
+	List<IDriver> drivers = new ArrayList<IDriver>();
+	List<IOccasionalDriver> occasionalDrivers = new ArrayList<IOccasionalDriver>();
+	return new Structure(storableParameters, depots, customers, vehicles, drivers, occasionalDrivers);
+    }
+
+    private Network getNetwork() { 
+        ... 
+    }
+}
+´´´
