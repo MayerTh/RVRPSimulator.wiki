@@ -88,7 +88,7 @@ The constructor of `DeafultWay` requires a few more parameters. Beside others we
     INode target = node_2;
     IWay way = new DefaultWay(para, travelTimeFunction, source, target, distanceFunction, maxSpeed);
 ```
-**NOTE**, that `maxSpeed` is a physical value which unit is depending on a time and a distance. It is in your responsibility, to model conistent units through the whole simulation model (remember e.g. the simulation end time, the coordinates for the nodes and the distance function). For our example, the code for generating the complete network with all nodes and all ways looks like follows. **Note**, that I created the method  `getNetwork()` to generate the network within the class `SimpleModelGenerator`.
+**NOTE**, that `maxSpeed` is a physical value which unit is depending on a time and a distance. It is in your responsibility, to model consistent units through the whole simulation model (remember e.g. the simulation end time, the coordinates for the nodes and the distance function). For our example, the code for generating the complete network with all nodes and all ways looks like follows. **Note**, that I created the method  `getNetwork()` to generate the network within the class `SimpleModelGenerator`.
 ```java
 private Network getNetwork() {
     List<INode> nodes = new ArrayList<INode>();
