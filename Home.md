@@ -27,6 +27,7 @@ Following navigation, which you also can find on the right side, will help you t
 
 1. [Home] (/MayerTh/RVRPSimulator/wiki/)
 2. [Simple example] (/MayerTh/RVRPSimulator/wiki/Simple-example)
+3. [Simple example with behaviour] (/MayerTh/RVRPSimulator/wiki/Simple-example-with-behaviour)
 3. [Documentation] (/MayerTh/RVRPSimulator/wiki/Documentation)
    1. [RVRPSimulator model] (/MayerTh/RVRPSimulator/wiki/RVRPSimulator-model)
       2. [Network elements] (/MayerTh/RVRPSimulator/wiki/Network-elements)
@@ -39,3 +40,4 @@ Following navigation, which you also can find on the right side, will help you t
    1. [Create a model] (/MayerTh/RVRPSimulator/wiki/Create-a-model)
    2. [Add solver/optimizer] (/MayerTh/RVRPSimulator/wiki/Add-solver-optimizer)
    3. [Run with visualization] (/MayerTh/RVRPSimulator/wiki/Run-with-visualization)
+
