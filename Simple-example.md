@@ -198,6 +198,7 @@ public class SimpleModelGenerator {
     }
 }
 ´´´
+
 So let's run our project as Java Application again, we should see our generated Network now.
 
 ![First network visualization] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/04.network_visu.png)
