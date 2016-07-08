@@ -2,7 +2,7 @@ After building the maven project vrpsim-parent with the [maven goal] (https://ma
 
 ## Setup our project
 
-So let's create a new maven prject and add the dependencies to RVRPSimulator in the POM as follows.
+So let's create a new maven project and add the dependencies to RVRPSimulator in the POM as follows.
 ```xml
     <dependency>
         <groupId>de.terministic</groupId>
