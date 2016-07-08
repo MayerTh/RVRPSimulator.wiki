@@ -386,4 +386,4 @@ vrpsim.core.model.util.exceptions.detail.StorageOutOfStockException: There is no
 3242 [Thread-4] ERROR v.c.m.s.customer.DefaultCustomer - StorageOutOfStockException: There is no storable in the following compartments anymore: [pizza-carton-storage].
 ```
 
-So what can we do? Mhm... simple, [we have to bring pizza-cartons to our customers with our vehicle] (/MayerTh/RVRPSimulator/wiki/Simple-example,-adding-behaviour). 
+So what can we do? Mhm... simple, [we have to deliver pizza-cartons to our customers with our vehicle] (/MayerTh/RVRPSimulator/wiki/Simple-example,-adding-behaviour). 
