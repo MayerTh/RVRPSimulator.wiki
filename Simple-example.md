@@ -264,7 +264,7 @@ UncertainParamters consumptionParameters = new UncertainParamters(
 );
 ```
 
-The rest of the code to generate the 4 customers, which similar to the creation of the depot, is as follows. 
+The rest of the code to generate the 4 customers, which similar to the creation of the depot, is as follows. Note that I also created a new method `getCustomer(Network network)`.
 
 ```java
 private List<ICustomer> getCustomer(Network network) {
@@ -290,12 +290,55 @@ private List<ICustomer> getCustomer(Network network) {
         ICanStore cartonStorage = new Compartment(cartonStorageParameters);
         DefaultStorageManager storageManager = new DefaultStorageManager(new DefaultStorage(cartonStorage));
 
-        DefaultCustomer defaultCustomer = new DefaultCustomer(elementParameters, structureElementParameters,
-        consumptionParameters, storageManager);
+        DefaultCustomer defaultCustomer = new DefaultCustomer(elementParameters, structureElementParameters, consumptionParameters, storageManager);
 			
         customers.add(defaultCustomer);
     }
 
     return customers;
+}
+```
+Before we start our project again, let's model the vehicle and the driver first. Creating the vehicle with the class `DefaultVehicle` is very similar to creating the depot. We have to model the standard parameters and a storage, where we put all the pizza cartons. **Note**, that we are not modeling breakdowns for our vehicle. The driver is represented with the class `DefaultDriver` and is the simplest to model, because there is no storage attached to a driver. **Note**, that we are not modeling sick leaves for our driver. Following the code for the vehicle and the driver. I created the methods `getVehicle(Network network)` and `getDriver(Network network)` also in the class `SimpleModelGenerator`. 
+
+```java
+private List<IVehicle> getVehicle(Network network) {
+
+    // Id + prio + where is the depot located.
+    VRPSimulationModelElementParameters elementParameters = new VRPSimulationModelElementParameters("Vehicle1", 1);
+    VRPSimulationModelStructureElementParameters structureElementParameters = new VRPSimulationModelStructureElementParameters(network.getNetworkService().getNetworkElement("Node5"));
+
+    // We are modeling no vehicle breakdowns.
+    UncertainParamters breakdownParameters = new UncertainParamters();
+
+    // A vehicle has of course also a storage.
+    CanStoreParameters cartonStorageParameters = new CanStoreParameters(
+        canStoreType,
+        new Capacity(capacityUnit, 20.0), 
+        new LIFOLoadingPolicy(), 
+        new StorableGenerator(this.storableParameters));
+    ICanStore cartonStorage = new Compartment(cartonStorageParameters);
+    DefaultStorageManager storageManager = new DefaultStorageManager(new DefaultStorage(cartonStorage));
+
+    double maxSpeed = 100.0;
+    IVehicle vehicle = new DefaultVehicle(elementParameters, structureElementParameters, breakdownParameters,storageManager, maxSpeed);
+
+    List<IVehicle> vehicles = new ArrayList<IVehicle>();
+    vehicles.add(vehicle);
+    return vehicles;
+}
+	
+private List<IDriver> getDriver(Network network) {
+		
+    // Id + prio + where is the depot located.
+    VRPSimulationModelElementParameters elementParameters = new VRPSimulationModelElementParameters("Driver1", 0);
+    VRPSimulationModelStructureElementParameters structureElementParameters = new VRPSimulationModelStructureElementParameters(network.getNetworkService().getNetworkElement("Node5"));
+		
+    // We are modeling no sick leaves of a driver. 
+    UncertainParamters breakdownParameters = new UncertainParamters();
+    DefaultDriver driver = new DefaultDriver(elementParameters, structureElementParameters, breakdownParameters);
+		
+    List<IDriver> drivers = new ArrayList<IDriver>();
+    drivers.add(driver);
+    return drivers;
 }
 ```
