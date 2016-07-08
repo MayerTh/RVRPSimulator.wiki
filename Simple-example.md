@@ -253,7 +253,7 @@ private Structure getStructure(Network network) {
 ```
 ![First depot] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/05.depot.png)
 
-The modelling of the customers is similar. Except that we model now a consumption of goods by defining an `UncertainParameterContainer`. Following code shows the instantiating of `UncertainParamters` with one container. The container is instantiating with `StorableParameters` to describe which kind of goods are consumed and two implementations of 'IDistributionFunction'. We just modeled the demand of the customer, means 2 pizza cartons are consumend to the simulation time 500. 
+The modeling of the customers is similar. Except that we model now a consumption of goods by defining an `UncertainParameterContainer`. Following code shows the instantiating of `UncertainParamters` with one container. The container is instantiating with `StorableParameters` to describe which kind of goods are consumed and two implementations of 'IDistributionFunction'. We just modeled the demand of the customer, means 2 pizza cartons are consumend to the simulation time 500. 
 
 ```java
 UncertainParamters consumptionParameters = new UncertainParamters(
@@ -360,7 +360,7 @@ Thats what you should see after starting the updated project. Wohoo!
 
 ![Network and structure] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/06.structure_network.png)
 
-We see now the whole network and the structure of our problem. We have the 4 customers, the depot, the vehicle and the driver. What do you think will happen, when we start the simulation. Maybe nothing, because we did not model any behaviour yet, isn't? **No**, we modelled behaviour already. We modeled the consumption of 2 goods for all customers at the simulation time 500. So let's try what happens when we start the simulation.
+We see now the whole network and the structure of our problem. We have the 4 customers, the depot, the vehicle and the driver. What do you think will happen, when we start the simulation. Maybe nothing, because we did not model any behaviour yet, isn't? **No**, we modeled behaviour already. We modeled the consumption of 2 goods for all customers at the simulation time 500. So let's try what happens when we start the simulation.
 
 Oho, we get an exception: 
 
@@ -377,7 +377,7 @@ vrpsim.core.model.util.exceptions.detail.StorageOutOfStockException: There is no
 	at java.lang.Thread.run(Unknown Source)
 ```
 
-**But why?** We can answer this question by a sharp look on the exception or we check the log file of the simulation `vrpsimulator.log`, created into the root of you project folder (if not visible refresh your view). In the log file we can read, that at simulation time 500, an event from type `CONSUMPTION_EVENT` is triggered. Then we get information from the `DefaultCustomer`, that he tries to consum 2, but the current capacity is 0. RVRPSimulator does not allow negativ stock amounts, so the try to consum more than available ends up into a `StorageOutOfStockException`. In general RVRPSimulator is implemented quite rigorous.
+**But why?** We can answer this question with a sharp look on the exception itself, or we check the log file of the simulation `vrpsimulator.log`, created into the root of you project folder (if not visible refresh your view). In the log file we can read, that at simulation time 500, an event from type `CONSUMPTION_EVENT` is triggered. Then we get information from the `DefaultCustomer`, that he tries to consum 2, but the current capacity is 0. RVRPSimulator does not allow negativ stock amounts, so the try to consum more than available ends up in a `StorageOutOfStockException`. In general RVRPSimulator is implemented quite rigorous.
 
 ```java
 3240 [Thread-4] INFO  vrpsim.core.simulator.MainProgramm - Current simulation time: 500.0
