@@ -267,5 +267,35 @@ UncertainParamters consumptionParameters = new UncertainParamters(
 The rest of the code to generate the 4 customers, which similar to the creation of the depot, is as follows. 
 
 ```java
+private List<ICustomer> getCustomer(Network network) {
+    List<ICustomer> customers = new ArrayList<ICustomer>();
 
+    for (int i = 1; i <= 4; i++) {
+        VRPSimulationModelElementParameters elementParameters = new VRPSimulationModelElementParameters("Customer" + i, 1);
+        VRPSimulationModelStructureElementParameters structureElementParameters = new VRPSimulationModelStructureElementParameters(network.getNetworkService().getNetworkElement("Node" + i));
+
+        UncertainParamters consumptionParameters = new UncertainParamters(
+            new UncertainParamters.UncertainParameterContainer(
+                this.storableParameters,
+                new DeterministicDistributionFunction(2.0) /*cunsumption number*/,
+                new DeterministicDistributionFunction(500.0) /*cunsumption start*/)
+        );
+
+        // We create our first compartment where we can store
+        CanStoreParameters cartonStorageParameters = new CanStoreParameters(
+            this.canStoreType,
+            new Capacity(this.capacityUnit, 1000.0), 
+            new LIFOLoadingPolicy(),
+            new StorableGenerator(this.storableParameters));
+        ICanStore cartonStorage = new Compartment(cartonStorageParameters);
+        DefaultStorageManager storageManager = new DefaultStorageManager(new DefaultStorage(cartonStorage));
+
+        DefaultCustomer defaultCustomer = new DefaultCustomer(elementParameters, structureElementParameters,
+        consumptionParameters, storageManager);
+			
+        customers.add(defaultCustomer);
+    }
+
+    return customers;
+}
 ```
