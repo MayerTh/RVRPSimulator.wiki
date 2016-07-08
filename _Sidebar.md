@@ -1,6 +1,6 @@
 1. [Home] (/MayerTh/RVRPSimulator/wiki/)
 2. [Simple example] (/MayerTh/RVRPSimulator/wiki/Simple-example)
-3. [Simple example with behaviour] (/MayerTh/RVRPSimulator/wiki/Simple-example-with-behaviour)
+3. [Simple example, adding behaviour] (/MayerTh/RVRPSimulator/wiki/Simple-example-with-behaviour)
 3. [Documentation] (/MayerTh/RVRPSimulator/wiki/Documentation)
    1. [RVRPSimulator model] (/MayerTh/RVRPSimulator/wiki/RVRPSimulator-model)
       2. [Network elements] (/MayerTh/RVRPSimulator/wiki/Network-elements)
