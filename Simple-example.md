@@ -213,22 +213,22 @@ But currently there are no details. So let's create the rest of the structure. T
 ```java
 private List<IDepot> getDepots(Network network) {
     // Id + prio + where is the depot located.
-    VRPSimulationModelElementParameters vrpSimulationModelElementParameters = new VRPSimulationModelElementParameters("Depot1", 1);
-    VRPSimulationModelStructureElementParameters vrpSimulationModelStructureElementParameters = new VRPSimulationModelStructureElementParameters(network.getNetworkService().getNetworkElement("Node5"));
+    VRPSimulationModelElementParameters vrpSimulationModelElementParameters = new VRPSimulationModelElementParameters("Depot1", 1); //1
+    VRPSimulationModelStructureElementParameters vrpSimulationModelStructureElementParameters = new VRPSimulationModelStructureElementParameters(network.getNetworkService().getNetworkElement("Node5")); //2
 
     // Are there frequently coming new storables into the depot?
-    UncertainParamters arrivalParameters = new UncertainParamters();
+    UncertainParamters arrivalParameters = new UncertainParamters(); //3
 
-// We create our first compartment where we can store
-    CanStoreParameters cartonParameters = new CanStoreParameters(
+    // We create our first compartment where we can store
+    CanStoreParameters cartonStorageParameters = new CanStoreParameters(
         this.canStoreType,
         new Capacity(this.capacityUnit, 1000.0), 
         new LIFOLoadingPolicy(),
         new StorableGenerator(this.storableParameters));
-    ICanStore carton = new Compartment(cartonParameters);
-    DefaultStorageManager storageManager = new DefaultStorageManager(new DefaultStorage(carton));
+    ICanStore cartonStorage = new Compartment(cartonStorageParameters);
+    DefaultStorageManager storageManager = new DefaultStorageManager(new DefaultStorage(cartonStorage));
 
-// The depot
+    // The depot
     IDepot depot = new SourceDepot(vrpSimulationModelElementParameters,vrpSimulationModelStructureElementParameters, arrivalParameters, storageManager);
 
     // Return a list with our depot.
@@ -237,3 +237,6 @@ private List<IDepot> getDepots(Network network) {
     return depots;
 }
 ```
+The fist two lines are defining the general parameters for the depot, means the depot id (every simulation model element has to have one), the priority, and the location. We get the location with the help of the node id (here "Node5") from the `Network` with the help of the `NetworkService`. 
+
+Let's have a look at the `UncertainParamters`, which can carry several `UncertainParameterContainer`. These containers holding two distribution function, one to define a cycle time and the other one to define an amount. A distribution function can also be a static value. But we would like to have a depot from type `SourceDepot`, so we would not like to model an cyclic arrival from goods with uncertain characteristics at this depot. But our depot needs a storage, but actually not only a storage, it needs a `StorageManager`, which organizes a storage. The depot itself acts only as interface infront of the storage. RVRPSimulator provides the class `Compartment`, which have to be instantiated with `CanStoreParameters`. More about the storage concept you can find in the [documentation] (https://github.com/MayerTh/RVRPSimulator/wiki/Structure-elements).
