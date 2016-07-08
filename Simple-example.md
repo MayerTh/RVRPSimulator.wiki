@@ -313,7 +313,7 @@ private List<IVehicle> getVehicle(Network network) {
     // A vehicle has of course also a storage.
     CanStoreParameters cartonStorageParameters = new CanStoreParameters(
         canStoreType,
-        new Capacity(capacityUnit, 20.0), 
+        new Capacity(capacityUnit, 4.0), 
         new LIFOLoadingPolicy(), 
         new StorableGenerator(this.storableParameters));
     ICanStore cartonStorage = new Compartment(cartonStorageParameters);
@@ -342,3 +342,39 @@ private List<IDriver> getDriver(Network network) {
     return drivers;
 }
 ```
+
+After updating the method `getStructure(Network network)` as follows, we can start our project again.
+
+```java
+private Structure getStructure(Network network) {
+    List<IDepot> depots = getDepots(network);
+    List<ICustomer> customers = new ArrayList<ICustomer>();
+    List<IVehicle> vehicles = new ArrayList<IVehicle>();
+    List<IDriver> drivers = new ArrayList<IDriver>();
+    List<IOccasionalDriver> occasionalDrivers = new ArrayList<IOccasionalDriver>();
+    return new Structure(storableParameters, depots, customers, vehicles, drivers, occasionalDrivers);
+}
+``` 
+
+Thats what you should see after starting the updated project. Wohoo!
+
+! [Network and structure] ((https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/06.structure_network.png))
+
+We see now the whole network and the structure of our problem. We have the 4 customers, the depot, the vehicle and the driver. What do you think will happen, when we start the simulation. Maybe nothing, because we did not model any behaviour yet, isn't? **No**, we modelled behaviour already. We modeled the consumption of 2 goods for all customers at the simulation time 500. So let's try what happens when we start the simulation.
+
+Oho, we get an exception: 
+
+```java
+vrpsim.core.model.util.exceptions.detail.StorageOutOfStockException: There is no storable in the following compartments anymore: [pizza-carton-storage].
+	at vrpsim.core.model.structure.util.storage.DefaultStorageManager.unload(DefaultStorageManager.java:123)
+	at vrpsim.core.model.structure.AbstractVRPSimulationModelStructureElementWithStorage.unload(AbstractVRPSimulationModelStructureElementWithStorage.java:102)
+	at vrpsim.core.model.structure.customer.DefaultCustomer.processEvent(DefaultCustomer.java:136)
+	at vrpsim.core.simulator.MainProgramm.runStep(MainProgramm.java:179)
+	at vrpsim.visualization.view.RootLayoutController$1.call(RootLayoutController.java:120)
+	at vrpsim.visualization.view.RootLayoutController$1.call(RootLayoutController.java:116)
+	at javafx.concurrent.Task$TaskCallable.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.lang.Thread.run(Unknown Source)
+```
+
+**But why?** We can answer this question by a short look into the log file of the simulation `vrpsimulator.log`, created into the root of you project folder (if not visible refresh your view). In the log file we can read, 
