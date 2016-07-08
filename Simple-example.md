@@ -239,8 +239,8 @@ private List<IDepot> getDepots(Network network) {
 ```
 The fist two lines are defining the general parameters for the depot, means the depot id (every simulation model element has to have one), the priority, and the location. We get the location with the help of the node id (here "Node5") from the `Network` with the help of the `NetworkService`. 
 
-Let's have a look at the `UncertainParamters`, which can carry several `UncertainParameterContainer`. These containers holding two distribution function, one to define a cycle time and the other one to define an amount. A distribution function can also be a static value. But we would like to have a depot from type `SourceDepot`, so we would not like to model an cyclic arrival from goods with uncertain characteristics at this depot. But our depot needs a storage, but actually not only a storage, it needs a `StorageManager`, which organizes a storage. The depot itself acts only as interface infront of the storage. RVRPSimulator provides the class `Compartment`, which have to be instantiated with `CanStoreParameters`. More about the storage concept you can find in the [documentation] (https://github.com/MayerTh/RVRPSimulator/wiki/Structure-elements).
-We can update our `getStructure(Network network)` method now as follows, and start our project as Java Application. The depot is visulized at node 5 now. 
+Let's have a look at the `UncertainParamters`, which can carry several `UncertainParameterContainer`. These containers holding three distribution function, one to define a start time, one to define a cycle time and the last one to define an amount. A distribution function can also be a static value. But we would like to have a depot from type `SourceDepot`, so we would not like to model an cyclic arrival from goods with uncertain characteristics at this depot. But our depot needs a storage, but actually not only a storage, it needs a `StorageManager`, which organizes a storage. The depot itself acts only as interface infront of the storage. RVRPSimulator provides the class `Compartment`, which have to be instantiated with `CanStoreParameters`. More about the storage concept you can find in the [documentation] (https://github.com/MayerTh/RVRPSimulator/wiki/Structure-elements).
+We can update our `getStructure(Network network)` method now as follows, and start our project as Java Application. The depot is visulized at node 5 now. **Note**, that '~' visualizes, that you have an infinit amount of storage and storables.
 ```java
 private Structure getStructure(Network network) {
     List<IDepot> depots = getDepots(network);
@@ -253,4 +253,4 @@ private Structure getStructure(Network network) {
 ```
 ![First depot] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/05.depot.png)
 
-The modelling of the customers is similar. Except that we model now a cyclic consumption of goods by defining an `UncertainParameterContainer`. Following 
+The modelling of the customers is similar. Except that we model now a consumption of goods by defining an `UncertainParameterContainer`. Following 
