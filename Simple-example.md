@@ -358,7 +358,7 @@ private Structure getStructure(Network network) {
 
 Thats what you should see after starting the updated project. Wohoo!
 
-! [Network and structure] ((https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/06.structure_network.png))
+! [Network and structure] ((https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/06.structure_network.png)
 
 We see now the whole network and the structure of our problem. We have the 4 customers, the depot, the vehicle and the driver. What do you think will happen, when we start the simulation. Maybe nothing, because we did not model any behaviour yet, isn't? **No**, we modelled behaviour already. We modeled the consumption of 2 goods for all customers at the simulation time 500. So let's try what happens when we start the simulation.
 
@@ -377,4 +377,13 @@ vrpsim.core.model.util.exceptions.detail.StorageOutOfStockException: There is no
 	at java.lang.Thread.run(Unknown Source)
 ```
 
-**But why?** We can answer this question by a short look into the log file of the simulation `vrpsimulator.log`, created into the root of you project folder (if not visible refresh your view). In the log file we can read, 
+**But why?** We can answer this question by a sharp look on the exception or we check the log file of the simulation `vrpsimulator.log`, created into the root of you project folder (if not visible refresh your view). In the log file we can read, that at simulation time 500, an event from type `CONSUMPTION_EVENT` is triggered. Then we get information from the `DefaultCustomer`, that he tries to consum 2, but the current capacity is 0. RVRPSimulator does not allow negativ stock amounts, so the try to consum more than available ends up into a `StorageOutOfStockException`. 
+
+```java
+3240 [Thread-4] INFO  vrpsim.core.simulator.MainProgramm - Current simulation time: 500.0
+3241 [Thread-4] DEBUG vrpsim.core.simulator.MainProgramm - Event (type=CONSUMPTION_EVENT) from DefaultCustomer will be executed and 0 observers will be notified.
+3241 [Thread-4] DEBUG v.c.m.s.customer.DefaultCustomer - DefaultCustomer with id Customer1 will consum 2 from type pizza-carton. Current capacity 0.0.
+3242 [Thread-4] ERROR v.c.m.s.customer.DefaultCustomer - StorageOutOfStockException: There is no storable in the following compartments anymore: [pizza-carton-storage].
+```
+
+So what can we do? Mhm... simple, [we have to bring pizza-cartons to our customers with our vehicle] (/MayerTh/RVRPSimulator/wiki/Simple-example,-adding-behaviour). 
