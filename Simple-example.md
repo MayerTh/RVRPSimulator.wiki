@@ -153,8 +153,8 @@ Before we can start our application again to visulize our created model network 
 As you can see, to create the structure of our simulation model we have to define all structure elements existing in our problem to simulate. But let's concentrate on these `StorableParameters` frist. `StorableParameters` are characterizing any `IStorable` existing. An `IStorable` is the representation of a good transported in our system. Let's have a look at following code:
 
 ```java
-     private final CanStoreType canStoreType = new CanStoreType("carton"); //1
-     private final StorableType storableType = new StorableType("pizza", canStoreType); //2
+     private final CanStoreType canStoreType = new CanStoreType("pizza-carton-storage"); //1
+     private final StorableType storableType = new StorableType("pizza-carton", canStoreType); //2
 
      private final String capacityUnit = "piece"; //3
      private final Capacity singleCapacity = new Capacity(capacityUnit, 1.0); //4
@@ -162,12 +162,12 @@ As you can see, to create the structure of our simulation model we have to defin
          new StorableParameters(1, singleCapacity, storableType); //5
 ```
 
-In the first line we are creating a `CanStoreType` with the string "carton". An `CanStoreType` is the type of an instance of `ICanStore`. For example a `Compartment` implements `ICanStore`. **But why we need a type for something where I can put things in here?** This question is answered with the second line of code. In this line a `StorableType` is created, also with a string (here "pizza") and the "CanStoreType". That means we define here, which type of good can be stored in which type of storage. So in this example we define, that we have "cartons" where we can store "pizzas" inside. What is if we would like to transport our "pizzas" not only in "cartons"? Therefore `StorableType` provides following constructor: `public StorableType(String id, List<CanStoreType> canStoreTypes)`. RVRPSimulator model supports also several `StorableParameters`, but you can read more about this in the [documentation] (https://github.com/MayerTh/RVRPSimulator/wiki/Structure-elements). Line 3, 4 and 5 are defining a `Capacity` where RVRPSimulator engine can calculate with, and finally the `StorableParameters`. Let's create the method `getStructure(Network network)` in the class `SimpleModelGenerator` and generate an empty structure with the defined storable parameters. The code of the class `SimpleModelGenerator` looks now like following:
+In the first line we are creating a `CanStoreType` with the string "carton". An `CanStoreType` is the type of an instance of `ICanStore`. For example a `Compartment` implements `ICanStore`. **But why we need a type for something where I can put things in here?** This question is answered with the second line of code. In this line a `StorableType` is created, also with a string (here "pizza-carton") and the "CanStoreType". That means we define here, which type of good can be stored in which type of storage. So in this example we define, that we have "pizza-carton-storage" where we can store "pizza-carton" inside. What is if we would like to transport our "pizza-carton" not only in "pizza-carton-storage"? Therefore `StorableType` provides following constructor: `public StorableType(String id, List<CanStoreType> canStoreTypes)`. RVRPSimulator model supports also several `StorableParameters`, but you can read more about this in the [documentation] (https://github.com/MayerTh/RVRPSimulator/wiki/Structure-elements). Line 3, 4 and 5 are defining a `Capacity` where RVRPSimulator engine can calculate with, and finally the `StorableParameters`. Let's create the method `getStructure(Network network)` in the class `SimpleModelGenerator` and generate an empty structure with the defined storable parameters. The code of the class `SimpleModelGenerator` looks now like following:
 
 ```java
 public class SimpleModelGenerator {
-     private final CanStoreType canStoreType = new CanStoreType("carton"); //1
-     private final StorableType storableType = new StorableType("pizza", canStoreType); //2
+     private final CanStoreType canStoreType = new CanStoreType("pizza-carton-storage"); //1
+     private final StorableType storableType = new StorableType("pizza-carton", canStoreType); //2
 
      private final String capacityUnit = "piece"; //3
      private final Capacity singleCapacity = new Capacity(capacityUnit, 1.0); //4
@@ -204,11 +204,34 @@ So let's run our project as Java Application again, we should see our generated 
 
 ![First network visualization] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/04.network_visu.png)
 
-![It's something!] (http://i3.kym-cdn.com/photos/images/original/000/114/139/tumblr_lgedv2Vtt21qf4x93o1_40020110725-22047-38imqt.jpg)
-
 By clicking on a node, an movable popup opens, which shows details for the node. 
-
 
 ![First network visualization] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/04.network_visu_2.png)
 
 But currently there are no details. So let's create the rest of the structure. The plan is to define customers for each node 1,2,3,4 and a depot at node 5. Additionally we define a vehicle and a driver first located at node 5. **Note**, that we use only default implementations for the structure elements except for the depot. For the depot we are using the implementation `SourceDepot` from `IDepot` provided from RVRPSimulator. The reason is that a `SourceDepot` has an infinit amount of storables inside, whenever somebody likes to have storables, it generates them. The `DefaultDepot` does not provide that service for us. So let's have a look at the mothod `getDepot(Network network)` we generated in our class `SimpleModelGenerator`. 
+
+```java
+// Id + prio + where is the depot located.
+		VRPSimulationModelElementParameters vrpSimulationModelElementParameters = new VRPSimulationModelElementParameters(
+				"Depot1", 1);
+		VRPSimulationModelStructureElementParameters vrpSimulationModelStructureElementParameters = new VRPSimulationModelStructureElementParameters(
+				network.getNetworkService().getNetworkElement("Node5"));
+
+		// Are there frequently coming new storables into the depot?
+		UncertainParamters arrivalParameters = new UncertainParamters();
+
+		// We create our first compartment where we can store
+		CanStoreParameters cartonParameters = new CanStoreParameters(this.canStoreType,
+				new Capacity(this.capacityUnit, 1000.0), new LIFOLoadingPolicy(),
+				new StorableGenerator(this.storableParameters));
+		ICanStore carton = new Compartment(cartonParameters);
+		DefaultStorageManager storageManager = new DefaultStorageManager(new DefaultStorage(carton));
+
+		// The depot
+		IDepot depot = new SourceDepot(vrpSimulationModelElementParameters,
+				vrpSimulationModelStructureElementParameters, arrivalParameters, storageManager);
+
+		List<IDepot> depots = new ArrayList<IDepot>();
+		depots.add(depot);
+		return depots;
+```
