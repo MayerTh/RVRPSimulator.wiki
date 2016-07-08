@@ -358,7 +358,7 @@ private Structure getStructure(Network network) {
 
 Thats what you should see after starting the updated project. Wohoo!
 
-! [Network and structure] ((https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/06.structure_network.png)
+! [Network and structure] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/06.structure_network.png)
 
 We see now the whole network and the structure of our problem. We have the 4 customers, the depot, the vehicle and the driver. What do you think will happen, when we start the simulation. Maybe nothing, because we did not model any behaviour yet, isn't? **No**, we modelled behaviour already. We modeled the consumption of 2 goods for all customers at the simulation time 500. So let's try what happens when we start the simulation.
 
