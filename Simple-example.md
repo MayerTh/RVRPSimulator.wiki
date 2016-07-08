@@ -211,27 +211,29 @@ By clicking on a node, an movable popup opens, which shows details for the node.
 But currently there are no details. So let's create the rest of the structure. The plan is to define customers for each node 1,2,3,4 and a depot at node 5. Additionally we define a vehicle and a driver first located at node 5. **Note**, that we use only default implementations for the structure elements except for the depot. For the depot we are using the implementation `SourceDepot` from `IDepot` provided from RVRPSimulator. The reason is that a `SourceDepot` has an infinit amount of storables inside, whenever somebody likes to have storables, it generates them. The `DefaultDepot` does not provide that service for us. So let's have a look at the mothod `getDepot(Network network)` we generated in our class `SimpleModelGenerator`. 
 
 ```java
-// Id + prio + where is the depot located.
-		VRPSimulationModelElementParameters vrpSimulationModelElementParameters = new VRPSimulationModelElementParameters(
-				"Depot1", 1);
-		VRPSimulationModelStructureElementParameters vrpSimulationModelStructureElementParameters = new VRPSimulationModelStructureElementParameters(
-				network.getNetworkService().getNetworkElement("Node5"));
+private List<IDepot> getDepots(Network network) {
+    // Id + prio + where is the depot located.
+    VRPSimulationModelElementParameters vrpSimulationModelElementParameters = new VRPSimulationModelElementParameters("Depot1", 1);
+    VRPSimulationModelStructureElementParameters vrpSimulationModelStructureElementParameters = new VRPSimulationModelStructureElementParameters(network.getNetworkService().getNetworkElement("Node5"));
 
-		// Are there frequently coming new storables into the depot?
-		UncertainParamters arrivalParameters = new UncertainParamters();
+    // Are there frequently coming new storables into the depot?
+    UncertainParamters arrivalParameters = new UncertainParamters();
 
-		// We create our first compartment where we can store
-		CanStoreParameters cartonParameters = new CanStoreParameters(this.canStoreType,
-				new Capacity(this.capacityUnit, 1000.0), new LIFOLoadingPolicy(),
-				new StorableGenerator(this.storableParameters));
-		ICanStore carton = new Compartment(cartonParameters);
-		DefaultStorageManager storageManager = new DefaultStorageManager(new DefaultStorage(carton));
+// We create our first compartment where we can store
+    CanStoreParameters cartonParameters = new CanStoreParameters(
+        this.canStoreType,
+        new Capacity(this.capacityUnit, 1000.0), 
+        new LIFOLoadingPolicy(),
+        new StorableGenerator(this.storableParameters));
+    ICanStore carton = new Compartment(cartonParameters);
+    DefaultStorageManager storageManager = new DefaultStorageManager(new DefaultStorage(carton));
 
-		// The depot
-		IDepot depot = new SourceDepot(vrpSimulationModelElementParameters,
-				vrpSimulationModelStructureElementParameters, arrivalParameters, storageManager);
+// The depot
+    IDepot depot = new SourceDepot(vrpSimulationModelElementParameters,vrpSimulationModelStructureElementParameters, arrivalParameters, storageManager);
 
-		List<IDepot> depots = new ArrayList<IDepot>();
-		depots.add(depot);
-		return depots;
+    // Return a list with our depot.
+    List<IDepot> depots = new ArrayList<IDepot>();
+    depots.add(depot);
+    return depots;
+}
 ```
