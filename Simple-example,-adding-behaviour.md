@@ -64,7 +64,7 @@ public Behaviour provideBehavior(NetworkService networkService, StructureService
 Additionally we adapt our `getSimulationModel()` method in `SimpleModelGenerator` like following:
 
 ```java
-    public VRPSimulationModel getSimulationModel() {
+public VRPSimulationModel getSimulationModel() {
     VRPSimulationModelParameters vrpSimulationModelParameters = new VRPSimulationModelParameters("Simple Example","Owner");
     Network network = getNetwork();
     Structure structure = getStructure(network);
@@ -79,3 +79,6 @@ Additionally we adapt our `getSimulationModel()` method in `SimpleModelGenerator
     return model;
 }
 ```
+
+Now we can model the "behaviour" of our modeled vehicle to satisfy the customer demands in the method `provideBehavior(...)`. Since our vehicle has a capacity of 4 "pizza-carton-storage" only, and every customer needs 2 "pizza-carton"s, we have to make a stop at the depot during delivery. So we will model following tour for our vehicle: Load 4 at the depot, transport 4 to customer 1, unload 2, transport the remaining 2 to customer 2 and unload 2. Drive empty back to the depot, load 4 there and deliver 2 at customer 3 and another 2 at customer 4. 
+
