@@ -284,7 +284,7 @@ private List<ICustomer> getCustomer(Network network) {
         // We create our first compartment where we can store
         CanStoreParameters cartonStorageParameters = new CanStoreParameters(
             this.canStoreType,
-            new Capacity(this.capacityUnit, 1000.0), 
+            new Capacity(this.capacityUnit, 100.0), 
             new LIFOLoadingPolicy(),
             new StorableGenerator(this.storableParameters));
         ICanStore cartonStorage = new Compartment(cartonStorageParameters);
@@ -348,9 +348,9 @@ After updating the method `getStructure(Network network)` as follows, we can sta
 ```java
 private Structure getStructure(Network network) {
     List<IDepot> depots = getDepots(network);
-    List<ICustomer> customers = new ArrayList<ICustomer>();
-    List<IVehicle> vehicles = new ArrayList<IVehicle>();
-    List<IDriver> drivers = new ArrayList<IDriver>();
+    List<ICustomer> customers = getCustomer(network);
+    List<IVehicle> vehicles = getVehicle(network);
+    List<IDriver> drivers = getDriver(network);
     List<IOccasionalDriver> occasionalDrivers = new ArrayList<IOccasionalDriver>();
     return new Structure(storableParameters, depots, customers, vehicles, drivers, occasionalDrivers);
 }
