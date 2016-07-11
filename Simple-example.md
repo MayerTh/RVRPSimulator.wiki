@@ -125,7 +125,7 @@ private Network getNetwork() {
 				INode source = node_1;
 				INode target = node_2;
 				IWay way = new DefaultWay(para, travelTimeFunction, source, target, distanceFunction, maxSpeed);
-                                node_1.addWay(way);
+				node_1.addWay(way);
 				ways.add(way);
 			}
 		}
