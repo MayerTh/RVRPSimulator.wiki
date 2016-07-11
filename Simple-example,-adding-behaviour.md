@@ -2,7 +2,7 @@ We will be model behaviour for our model defined within the [simple example] (ht
 Before we will implement our own static behaviour provider, let's discuss fast what's the difference between the providers and how they work in general.
 
 ### Dynamic Behaviour Provider
-Is not mandatory to implement and is responsible to handle the dynamic parts of a vehicle routing problem. Means the implementation of `public abstract class AbstractOrderManager implements IDynamicBehaviourProvider` functions as dispatcher in the system. The implementation gets informed if any `OrderEvent` occurs during simulation and can react by rescheduling the vehicles/tours/drivers by full access to the network, structure, and event list services. RVRPSimulator provides several conveniences, which makes controlling the fleet easy and effective. For example there is the possibility to get informed through listeners if structure elements are getting allocated or released. Several more conveniences are implemented, and if you need more of them, just [ask] (https://github.com/MayerTh/RVRPSimulator/issues), and if needed, we can implement them. A standard implementation is currently not provided from RVRPSimulator. Following one of the most important method an implementation of `AbstractOrderManager` has to imeplement.
+Is not mandatory to implement and is responsible to handle the dynamic parts of a vehicle routing problem. Means the implementation of `public abstract class AbstractOrderManager implements IDynamicBehaviourProvider` functions as dispatcher in the system. The implementation gets informed if any `OrderEvent` occurs during simulation and can react by rescheduling the vehicles/tours/drivers by full access to the network, structure, and event list services. RVRPSimulator provides several conveniences, which makes controlling the fleet easy and effective. For example there is the possibility to get informed through listeners if structure elements are getting allocated or released. Several more conveniences are implemented, and if you need more of them, just [ask] (https://github.com/MayerTh/RVRPSimulator/issues), and if needed, we can implement them. Following, one of the most important method an implementation of `AbstractOrderManager` has to imeplement.
 
 ```java
 protected final OrderBord orderBord;
@@ -80,5 +80,16 @@ public VRPSimulationModel getSimulationModel() {
 }
 ```
 
-Now we can model the "behaviour" of our modeled vehicle to satisfy the customer demands in the method `provideBehavior(...)`. Since our vehicle has a capacity of 4 "pizza-carton-storage" only, and every customer needs 2 "pizza-carton"s, we have to make a stop at the depot during delivery. So we will model following tour for our vehicle: Load 4 at the depot, transport 4 to customer 1, unload 2, transport the remaining 2 to customer 2 and unload 2. Drive empty back to the depot, load 4 there and deliver 2 at customer 3 and another 2 at customer 4. 
+Now we can model the "behaviour" of our modeled vehicle to satisfy the customer demands in the method `provideBehavior(...)`. So we will model following tour for our vehicle: 
+* Load 4 at the Depot1 
+* Transport 4 to Customer1 at Node1
+* Unload 2 at Customer1
+* Transport the remaining 2 to Customer2 at Node2
+* Unload 2 at Customer2
+* Drive back empty to the Depot1 at Node5
+* Load 4 at the Depot1
+* Transport 4 to Customer3 at Node3
+* Unload 2 at Customer3
+* Transport the remaining 2 to Customer4 at Node4 
+* Unload 2 at Customer4
 
