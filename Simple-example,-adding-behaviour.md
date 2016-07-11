@@ -52,7 +52,7 @@ public abstract void handleOrderEvent(OrderEvent orderEvent, IClock simulationCl
 ```
 
 ### Static Behaviour Provider
-Since we don't have any dynamic parts in our [modeled vehicle routing problem] (https://github.com/MayerTh/RVRPSimulator/wiki/Simple-example), we don't have to implement a dynamic behaviour provider. But what we have to do is implementing a static behaviour provider, which is responsible for creating the initial/static behaviour of our model. So let us create the class `StaticBehaviourProvider` implementaing the interface `IStaticBehaviourProvider`. The interfaces requires us to implement the following method:
+Since we don't have any dynamic parts in our [modeled vehicle routing problem] (https://github.com/MayerTh/RVRPSimulator/wiki/Simple-example), we don't have to implement a dynamic behaviour provider. But what we have to do is implementing a static behaviour provider, which is responsible for creating the initial/static behaviour of our model. So let us create the class `StaticBehaviourProvider` implementing the interface `IStaticBehaviourProvider`. The interfaces requires us to implement the following method:
 
 ```java
 public Behaviour provideBehavior(NetworkService networkService, StructureService structureService) {
@@ -72,7 +72,7 @@ public VRPSimulationModel getSimulationModel() {
 
     // Initiate our implemented behaviour and add it to the model, packed in
     // the solution manager.
-    IStaticBehaviourProvider staticBehaviourProvider = new StaticBehaviourProvider();
+    IStaticBehaviourProvider staticBehaviourProvider = new StaticBehaviourProvider()
     SolutionManager soluationManager = new SolutionManager(staticBehaviourProvider);
     model.setSolutionManager(soluationManager);
 
