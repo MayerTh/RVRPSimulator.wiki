@@ -1,5 +1,53 @@
 We will be model now behaviour for our model defined within the [simple example] (https://github.com/MayerTh/RVRPSimulator/wiki/Simple-example). RVRPSimulator manages behaviour with the help of the model element `SolutionManager`. This manager organizes a static (`IStaticBehaviourProvider`) and a dynamic (`IDynamicBehaviourProvider`) behaviour provider. The static provider is mandatory and needed for instantiation. Since **RVRPSimulator is not an VRP solving framework** like for example [jsprit] (https://github.com/graphhopper/jsprit), RVRPSimulator is *currently* not providing any implementation of static or dynamic behaviour providers. 
 Before we will implement our own static behaviour provider, let's discuss fast what's the difference between the providers and how they work in general.
 
+### Dynamic Behaviour Provider
+Is not mandatory to implement and is responsible to handle the dynamic parts of a vehicle routing problem. Means the implementation of `public abstract class AbstractOrderManager implements IDynamicBehaviourProvider` functions as dispatcher in the system. The implementation gets informed if any `OrderEvent` occurs during simulation and can react by rescheduling the vehicles/tours/drivers by full access to the network, structure, and event list services. RVRPSimulator provides several conveniences, which makes controlling the fleet easy and effective. For example there is the possibility to get informed through listeners if structure elements are getting allocated or released. Several more conveniences are implemented, and if you need more of them, just [ask] (https://github.com/MayerTh/RVRPSimulator/issues), and if needed, we can implement them. A standard implementation is currently not provided from RVRPSimulator. Following one of the most important method an implementation of `AbstractOrderManager` has to imeplement.
 
+```java
+protected final OrderBord orderBord;
+protected StructureService structureService;
+protected NetworkService networkService;
+protected BehaviourService behaviourService;
+protected EventListService eventListService;`
+...
+/**
+* Handles the {@link OrderEvent} created from dynamic parts of the vehicle
+* routing problem. Currently {@link DynamicCustomer}, an implementation of
+* {@link ICustomer} creates {@link OrderEvent}. An implementation of
+* {@link AbstractOrderManager} functions as dispatcher within the system.
+* An implementation of {@link AbstractOrderManager} has the following
+* possibilities to handle and {@link OrderEvent}:
+* 
+* - Simply ignore it.
+* 
+* - Publishing it at the {@link OrderBord}, after adding the following
+* parameters to the {@link Order}:
+* {@link Order#setProvider(vrpsim.core.model.structure.IVRPSimulationModelStructureElementWithStorage)}
+* (where to pick up the ordered stuff?)
+* {@link Order#setAdditionalCost(OrderCost)} (What the Dispatcher (
+* {@link AbstractOrderManager}) is willing to pay for delivering the
+* order.) The {@link AbstractOrderManager} gets informed through
+* {@link IDynamicBehaviourProvider#handleNotTakenOrder(Order)}, if an
+* published {@link Order} will not be handled from an
+* {@link IOccasionalDriver} (or any thing else who can access the
+* {@link OrderBord}). -> the parameters can now be readjusted, and the
+* {@link Order} can be published again for example, or the own fleet can be
+* used for delivery (see the next point).
+* 
+* - Use the own fleet to deliver the order. Therefore access to the
+* network, structure and event list is provided by
+* {@link AbstractOrderManager#networkService},
+* {@link AbstractOrderManager#structureService},
+* {@link AbstractOrderManager#behaviourService}, and
+* {@link AbstractOrderManager#eventListService}. Different other
+* conveniences are implemented, see for example
+* {@link IVRPSimulationModelStructureElement#addReleaseFromListener(java.util.Observer)}
+* , {@link IVRPSimulationModelStructureElement#isAvailable(IClock)}, ...
+* 
+* @param orderEvent
+* @param simulationClock
+*/
+public abstract void handleOrderEvent(OrderEvent orderEvent, IClock simulationClock);
+```
 
