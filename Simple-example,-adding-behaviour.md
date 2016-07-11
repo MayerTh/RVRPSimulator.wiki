@@ -51,3 +51,5 @@ protected EventListService eventListService;`
 public abstract void handleOrderEvent(OrderEvent orderEvent, IClock simulationClock);
 ```
 
+### Static Behaviour Provider
+Since we don't have any dynamic parts in our [modeled vehicle routing problem] (https://github.com/MayerTh/RVRPSimulator/wiki/Simple-example), we don't have to implement a dynamic behaviour provider. But what we have to do is implementing a static behaviour provider, which is responsible for creating the behaviour of our model. 
