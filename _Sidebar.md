@@ -1,5 +1,5 @@
 1. [Home] (/MayerTh/RVRPSimulator/wiki/)
-2. [Getting started]
+2. Getting started
    1. [Simple model] (/MayerTh/RVRPSimulator/wiki/Simple-example)
    2. [Simple model, adding behaviour] (/MayerTh/RVRPSimulator/wiki/Simple-example,-adding-behaviour)
 3. [Documentation] (/MayerTh/RVRPSimulator/wiki/Documentation)
