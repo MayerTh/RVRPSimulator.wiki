@@ -93,3 +93,55 @@ Now we can model the "behaviour" of our modeled vehicle to satisfy the customer 
 * Transport the remaining 2 to Customer4 at Node4 
 * Unload 2 at Customer4
 
+Let's create now two more methods in our class `StaticBehaviourProvider` which implements the interface `IStaticBehaviourProvider`. Dirst we create:
+
+```java
+private IActivity getStartActivity(NetworkService networkService, StructureService structureService) throws BehaviourException {
+    ...
+}
+```
+
+This will be the method which builds our activities (loading, unloading, transporting). Activities are organized in a successor relationships, so our tour only needs a start activity. The second method we create is following:
+
+```java
+private List<ITour> getTours(NetworkService networkService, StructureService structureService) throws NetworkException, BehaviourException {
+    IVehicle vehicle = structureService.getVehicle("Vehicle1");
+    IDriver driver = structureService.getDriver("Driver1");
+    TourContext context = new TourContext(new Clock.Time(0.0), vehicle, driver);
+		
+    IActivity startActivity = getStartActivity(networkService, structureService);
+    ITour tour = new Tour(context, startActivity);
+
+    List<ITour> tours = new ArrayList<ITour>();
+    tours.add(tour);
+    return tours;
+}
+```
+
+As you can see, in the method `getTours(...)` we create a `TourContext` first. The context is instantiated with the vehicle and the driver, organized with this tour, and with a start time. So we can generate tours at the beginning, starting later during the simulation. The tour itself is instantiated with this context and the start activity we get from the method `getStartActivity(..)`. Before we have a closer look at this method, following the adapted `provideBehavior(...)` method, where we now create the behaviour with the tour instance.
+
+```java
+public Behaviour provideBehavior(NetworkService networkService, StructureService structureService) {
+	try {
+		List<ITour> tours = getTours(networkService, structureService);
+		Behaviour behaviour = new Behaviour(tours);
+		return behaviour;
+	} catch (NetworkException e) {
+		e.printStackTrace();
+		throw new RuntimeException("Can not build the model behaviour because of NetworkException.");
+	} catch (BehaviourException e) {
+		e.printStackTrace();
+		throw new RuntimeException("Can not build the model behaviour because of BehaviourException.");
+	}
+}
+```
+
+Now we have to create our activities. As you can see in the list before, there are only three kinds of activities/processes in the system. We have to transport, and we have to load/unload. That's it. The following lines of code show the implementation of a loading `LoadActivity`, of a transport `TransportActivity` and of an unloading `UnloadActivity`. 
+
+```java
+LoadActivity activity1 = new LoadActivity(new LoadUnloadJob(storableParameters, 4, depot));
+TransportActivity activity2 = new TransportActivity(new TransportJob(node1));
+UnloadActivity activity3 = new UnloadActivity(new LoadUnloadJob(storableParameters, 2, customer1));
+```
+
+The activities are instantiated with an implementation of the interface `IJob`. There are only two drifferent jobs: `LoadUnloadJob`, models unloading and unloading and is defined with parameters what to load/unload (`storableParameters`), with an amount to load/unload (`4`), and with the loading partner (`depot`). 
