@@ -15,7 +15,7 @@ So let's create a new maven project and add the dependencies to RVRPSimulator in
         <version>0.0.1</version>
     </dependency>
 ```
-Since we would like to run our simulation with the visualization, but dont need any utilities like random structure or network generators, we are including only the core and the visualization. If you are using eclipse, your setup should look like in following figure.
+Since we would like to run our simulation with the visualization, but don't need any utilities like random structure or network generators, we are including only the core and the visualization. If you are using eclipse, your setup should look like in following figure.
 
 ![eclipse setup] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/01.setup.PNG)
 
@@ -36,7 +36,7 @@ The `MainProgram`, which represents the simulator engine, and the simulation end
     IClock clock = mainProgram.getSimulationClock();
     ITime simulationEndTime = clock.getCurrentSimulationTime().createTimeFrom(1000.0);
 ```
-**Note**, that the `MainProgram` is holding the simulation clock. The RVRPSimulator implementation is following the simulation component concept from [Law & Kelton] (https://www.amazon.de/Simulation-Modeling-Analysis-Averill-Law/dp/0071255192). The simulation end time from type `ITime`, we can generate with the current simulation time and a simple double value. In gerneral the unit of the time is not important, it can be minutes or hours or even days, months, years. The important part is, that we use the same unit during the whole simulation model generating process. 
+**Note**, that the `MainProgram` is holding the simulation clock. The RVRPSimulator implementation is following the simulation component concept from [Law & Kelton] (https://www.amazon.de/Simulation-Modeling-Analysis-Averill-Law/dp/0071255192). The simulation end time from type `ITime`, we can generate with the current simulation time and a simple double value. In general the unit of the time is not important, it can be minutes or hours or even days, months, years. The important part is, that we use the same unit during the whole simulation model generating process. 
 
 The creation of the `VRPSimulationModel` is a bit more difficult, we have to define the network, the VRP structure, means all vehicles, customers, depots, and so on. And finally we also have to define the behaviour of the structure elements. So let's create a new class named `SimpleModelGenerator` and add the following public method.
 ```java
@@ -71,7 +71,7 @@ The vehicle routing problem network is represented with the class `Network`, whi
 ```java
     public Network(final List<INode> nodes, final List<IWay> ways) { ... }
 ```
-So for the network representation we only have to create a list of `INode` and a list of `IWay`. **Note**, that we will use the standard implementations of these interfaces, which are `DefaultNode` and `DefaultWay`. The constructor of a `DefaultNode` only requires parameters from type `VRPSimulationModelElementParameters`, which every simultion model elements needs and a location. So let's create nodes like follows:
+So for the network representation we only have to create a list of `INode` and a list of `IWay`. **Note**, that we will use the standard implementations of these interfaces, which are `DefaultNode` and `DefaultWay`. The constructor of a `DefaultNode` only requires parameters from type `VRPSimulationModelElementParameters`, which every simulation model elements needs and a location. So let's have a look how to create a node.
 ```java
     // Creating the parameters with an id and a priority.
     VRPSimulationModelElementParameters parameters1 = new VRPSimulationModelElementParameters("Node1", 1);
@@ -136,7 +136,7 @@ private Network getNetwork() {
 }
 ```
 ## The simulation model - structure
-Before we can start our application again to visulize our created model network we have to create an empty [structure] (https://github.com/MayerTh/RVRPSimulator/wiki/Structure-elements), to build a complete simulation model, which we need for the initialization of the `Visualization`. The complete structure is represented with the RVRPSimulator class `Structure`. The constructor from `Structure` looks like following:
+Before we can start our application again to visualize our created model network we have to create an empty [structure] (https://github.com/MayerTh/RVRPSimulator/wiki/Structure-elements), to build a complete simulation model, which we need for the initialization of the `Visualization`. The complete structure is represented with the RVRPSimulator class `Structure`. The constructor from `Structure` looks like following:
 
 ```java
     /**
@@ -209,7 +209,7 @@ By clicking on a node, an movable popup opens, which shows details for the node.
 
 ![First network visualization] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/04.network_visu_2.png)
 
-But currently there are no details. So let's create the rest of the structure. The plan is to define customers for each node 1,2,3,4 and a depot at node 5. Additionally we define a vehicle and a driver first located at node 5. **Note**, that we use only default implementations for the structure elements except for the depot. For the depot we are using the implementation `SourceDepot` from `IDepot` provided from RVRPSimulator. The reason is that a `SourceDepot` has an infinit amount of storables inside, whenever somebody likes to have storables, it generates them. The `DefaultDepot` does not provide that service for us. So let's have a look at the mothod `getDepot(Network network)` we generated in our class `SimpleModelGenerator`. 
+But currently there are no details. So let's create the rest of the structure. The plan is to define customers for each node 1,2,3,4 and a depot at node 5. Additionally we define a vehicle and a driver first located at node 5. **Note**, that we use only default implementations for the structure elements except for the depot. For the depot we are using the implementation `SourceDepot` from `IDepot` provided from RVRPSimulator. The reason is that a `SourceDepot` has an infinite amount of storables inside, whenever somebody likes to have storables, it generates them. The `DefaultDepot` does not provide that service for us. So let's have a look at the method `getDepot(Network network)` we generated in our class `SimpleModelGenerator`. 
 
 ```java
 private List<IDepot> getDepots(Network network) {
@@ -240,8 +240,8 @@ private List<IDepot> getDepots(Network network) {
 ```
 The fist two lines are defining the general parameters for the depot, means the depot id (every simulation model element has to have one), the priority, and the location. We get the location with the help of the node id (here "Node5") from the `Network` with the help of the `NetworkService`. 
 
-Let's have a look at the `UncertainParamters`, which can carry several `UncertainParameterContainer`. These containers holding three distribution function, one to define a start time, one to define a cycle time and the last one to define an amount. A distribution function can also be a deterministic value. But we would like to have a depot from type `SourceDepot`, so we would not like to model an cyclic arrival from goods with uncertain characteristics at this depot. But our depot needs a storage, but actually not only a storage, it needs a `StorageManager`, which organizes a storage. The depot itself acts only as interface infront of the storage. RVRPSimulator provides the class `Compartment`, which have to be instantiated with `CanStoreParameters`. More about the storage concept you can find in the [documentation] (https://github.com/MayerTh/RVRPSimulator/wiki/Structure-elements).
-We can update our `getStructure(Network network)` method now as follows, and start our project as Java Application. The depot is visulized at node 5 now. **Note**, that '~' visualizes, that you have an infinit amount of storage and storables.
+Let's have a look at the `UncertainParamters`, which can carry several `UncertainParameterContainer`. These containers holding three distribution function, one to define a start time, one to define a cycle time and the last one to define an amount. A distribution function can also be a deterministic value. But we would like to have a depot from type `SourceDepot`, so we would not like to model an cyclic arrival from goods with uncertain characteristics at this depot. But our depot needs a storage, but actually not only a storage, it needs a `StorageManager`, which organizes a storage. The depot itself acts only as interface in front of the storage. RVRPSimulator provides the class `Compartment`, which have to be instantiated with `CanStoreParameters`. More about the storage concept you can find in the [documentation] (https://github.com/MayerTh/RVRPSimulator/wiki/Structure-elements).
+We can update our `getStructure(Network network)` method now as follows, and start our project as Java Application. The depot is visualized at node 5 now. **Note**, that '~' visualizes, that you have an infinite amount of storage and storables.
 ```java
 private Structure getStructure(Network network) {
     List<IDepot> depots = getDepots(network);
@@ -254,7 +254,7 @@ private Structure getStructure(Network network) {
 ```
 ![First depot] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/05.depot.png)
 
-The modeling of the customers is similar. Except that we model now a consumption of goods by defining an `UncertainParameterContainer`. Following code shows the instantiating of `UncertainParamters` with one container. The container is instantiating with `StorableParameters` to describe which kind of goods are consumed and two implementations of 'IDistributionFunction'. We just modeled the demand of the customer, means 2 pizza cartons are consumend to the simulation time 500. 
+The modeling of the customers is similar. Except that we model now a consumption of goods by defining an `UncertainParameterContainer`. Following code shows the instantiating of `UncertainParamters` with one container. The container is instantiating with `StorableParameters` to describe which kind of goods are consumed and two implementations of 'IDistributionFunction'. We just modeled the demand of the customer, means 2 pizza cartons are consumed to the simulation time 500. 
 
 ```java
 UncertainParamters consumptionParameters = new UncertainParamters(
@@ -357,7 +357,7 @@ private Structure getStructure(Network network) {
 }
 ``` 
 
-Thats what you should see after starting the updated project. Wohoo!
+That's what you should see after starting the updated project. Wohoo!
 
 ![Network and structure] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/06.structure_network.png)
 
@@ -378,7 +378,7 @@ vrpsim.core.model.util.exceptions.detail.StorageOutOfStockException: There is no
 	at java.lang.Thread.run(Unknown Source)
 ```
 
-**But why?** We can answer this question with a sharp look on the exception itself, or we check the log file of the simulation `vrpsimulator.log`, created into the root of you project folder (if not visible refresh your view). In the log file we can read, that at simulation time 500, an event from type `CONSUMPTION_EVENT` is triggered. Then we get information from the `DefaultCustomer`, that he tries to consum 2, but the current capacity is 0. RVRPSimulator does not allow negativ stock amounts, so the try to consum more than available ends up in a `StorageOutOfStockException`. In general RVRPSimulator is implemented quite rigorous.
+**But why?** We can answer this question with a sharp look on the exception itself, or we check the log file of the simulation `vrpsimulator.log`, created into the root of you project folder (if not visible refresh your view). In the log file we can read, that at simulation time 500, an event from type `CONSUMPTION_EVENT` is triggered. Then we get information from the `DefaultCustomer`, that he tries to consume 2, but the current capacity is 0. RVRPSimulator does not allow negative stock amounts, so the try to consume more than available ends up in a `StorageOutOfStockException`. In general RVRPSimulator is implemented quite rigorous.
 
 ```java
 3240 [Thread-4] INFO  vrpsim.core.simulator.MainProgramm - Current simulation time: 500.0
