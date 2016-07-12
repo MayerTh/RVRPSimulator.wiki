@@ -190,4 +190,4 @@ private IActivity getStartActivity(NetworkService networkService, StructureServi
 	return activity1;
 }
 ```
-First we get all structure and network elements we need, then we generate the activities, and finally we set the successor relationships. **Note**, that the execution of an activity is updating the tour context and the involved elements (means the vehicle or driver), so you can create here invalid activity sequences. 
+First we get all structure and network elements we need, then we generate the activities, and finally we set the successor relationships. **Note**, that the execution of an activity is updating the tour context and the involved elements (means the vehicle or driver), so you could create invalid activity sequences. For example you could transport to "Node1" and then load a customer located at "Node3". If you create such an invalid sequence, the simulation will terminate with an exception during the try to execute the invalid sequence. So currently there is no check of invalidity before the simulation. **RVRPSimulator is not executing invalid sequences.** 
