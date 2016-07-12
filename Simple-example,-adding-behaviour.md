@@ -204,4 +204,4 @@ You can see how the vehicle and the driver move to "Node1" where the first custo
 
 ![Behaviour, execution finished.] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/07.behaviour3.png)  
 
-**Note**, that the customer consume their delivered pizza-cartons, before the simulation is finished.
+**Note**, that the customers consume their delivered pizza-cartons, before the simulation is finished.
