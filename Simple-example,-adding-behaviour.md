@@ -194,14 +194,14 @@ First we get all structure and network elements we need, then we generate the ac
 
 So let's run our project as Java Application again. We can now start the simulation, but first we will only execute the simulation step-wise, to observe the changes in the system. Executing two steps corresponding to executing one activity. The first step prepares the activity (here we can expect exceptions, if we try to execute an invalid activity), the second step executes the activity. So let's execute two steps an see what happens:
 
-![Behaviour, executed 2 steps.] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/07.behaviour1.PNG)  
+![Behaviour, executed 2 steps.] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/07.behaviour1.png)  
 
 First an popup opens, this popup is visualizing the executed tour. It shows the current tour costs (distance), the simulation time and so on. It also shows the involved vehicle, and the loading (after executing the two steps, the vehicle carries 4 pizza-cartons). Let's execute another two steps. 
 
-![Behaviour, executed 6 steps.] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/07.behaviour2.PNG)  
+![Behaviour, executed 6 steps.] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/07.behaviour2.png)  
 
 You can see how the vehicle and the driver move to "Node1" where the first customer is located. Than they exchange two pizza-cartons. The tour is updated regarding our modeled structure (remember: `ITimeFunction` and `IDistanceFunction`). After the whole tour is executed, you should see the following. 
 
-![Behaviour, execution finished.] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/07.behaviour3.PNG)  
+![Behaviour, execution finished.] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/07.behaviour3.png)  
 
 **Note**, that the customer consume their delivered pizza-cartons, before the simulation is finished.
