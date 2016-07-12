@@ -144,4 +144,50 @@ TransportActivity activity2 = new TransportActivity(new TransportJob(node1));
 UnloadActivity activity3 = new UnloadActivity(new LoadUnloadJob(storableParameters, 2, customer1));
 ```
 
-The activities are instantiated with an implementation of the interface `IJob`. There are only two drifferent jobs: `LoadUnloadJob`, models unloading and unloading and is defined with parameters what to load/unload (`storableParameters`), with an amount to load/unload (`4`), and with the loading partner (`depot`). 
+The activities are instantiated with an implementation of the interface `IJob`. There are only two different jobs: `LoadUnloadJob`, models unloading and unloading and is defined with parameters what to load/unload (`storableParameters`), with an amount to load/unload (`4`), and with the loading partner (`depot`). The transport job is instantiated with the transport target already. In the following there is the whole code for the activity generation. 
+
+```java
+private IActivity getStartActivity(NetworkService networkService, StructureService structureService) throws BehaviourException {
+		
+	// Network and structure elements we need we are getting from the services.
+	StorableParameters storableParameters = structureService.getStorableparameters().get(0);
+	IDepot depot = structureService.getDepot("Depot1");
+	ICustomer customer1 = structureService.getCustomer("Customer1");
+	ICustomer customer2 = structureService.getCustomer("Customer2");
+	ICustomer customer3 = structureService.getCustomer("Customer3");
+	ICustomer customer4 = structureService.getCustomer("Customer4");
+	INode node1 = (INode) networkService.getNetworkElement("Node1");
+	INode node2 = (INode) networkService.getNetworkElement("Node2");
+	INode node3 = (INode) networkService.getNetworkElement("Node3");
+	INode node4 = (INode) networkService.getNetworkElement("Node4");
+	INode node5 = (INode) networkService.getNetworkElement("Node5");
+		
+	// Load, unload and transport in the correct order.
+	LoadActivity activity1 = new LoadActivity(new LoadUnloadJob(storableParameters, 4, depot));
+	TransportActivity activity2 = new TransportActivity(new TransportJob(node1));
+	UnloadActivity activity3 = new UnloadActivity(new LoadUnloadJob(storableParameters, 2, customer1));
+	TransportActivity activity4 = new TransportActivity(new TransportJob(node2));
+	UnloadActivity activity5 = new UnloadActivity(new LoadUnloadJob(storableParameters, 2, customer2));
+	TransportActivity activity6 = new TransportActivity(new TransportJob(node5));
+	LoadActivity activity7 = new LoadActivity(new LoadUnloadJob(storableParameters, 4, depot));
+	TransportActivity activity8 = new TransportActivity(new TransportJob(node3));
+	UnloadActivity activity9 = new UnloadActivity(new LoadUnloadJob(storableParameters, 2, customer3));
+	TransportActivity activity10 = new TransportActivity(new TransportJob(node4));
+	UnloadActivity activity11 = new UnloadActivity(new LoadUnloadJob(storableParameters, 2, customer4));
+	
+	// Setting the successor.
+	activity1.setSuccessor(activity2);
+	activity2.setSuccessor(activity3);
+	activity3.setSuccessor(activity4);
+	activity4.setSuccessor(activity5);
+	activity5.setSuccessor(activity6);
+	activity6.setSuccessor(activity7);
+	activity7.setSuccessor(activity8);
+	activity8.setSuccessor(activity9);
+	activity9.setSuccessor(activity10);
+	activity10.setSuccessor(activity11);
+	
+	return activity1;
+}
+```
+First we get all structure and network elements we need, then we generate the activities, and finally we set the successor relationships. **Note**, that the execution of an activity is updating the tour context and the involved elements (means the vehicle or driver), so you can create here invalid activity sequences. 
