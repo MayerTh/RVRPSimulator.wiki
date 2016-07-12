@@ -78,7 +78,7 @@ So for the network representation we only have to create a list of `INode` and a
     // Creating the node, the z coordinate of the location is 0.
     INode node1 = new DefaultNode(parameters1, new Location(10, 50, 0));
 ```
-The constructor of `DeafultWay` requires a few more parameters. Beside others we have to define a time and a distance function. RVRPSimulator provides also default implementations for these function. See the section [Network elements] (https://github.com/MayerTh/RVRPSimulator/wiki/Network-elements) to get a closer look at what possibilities these functions are offering. So let's create ways like this:
+The constructor of `DefaultWay` requires a few more parameters. Beside others we have to define a time and a distance function. RVRPSimulator provides also default implementations for these function. See the section [Network elements] (https://github.com/MayerTh/RVRPSimulator/wiki/Network-elements) to get a closer look at what possibilities these functions are offering. So let's create ways like this:
 ```java
     VRPSimulationModelElementParameters para = new VRPSimulationModelElementParameters(wayCounter++ + "", 1);
     ITimeFunction travelTimeFunction = new LinearMotionTravelTimeFunction();
