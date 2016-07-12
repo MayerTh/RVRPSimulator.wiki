@@ -192,7 +192,7 @@ private IActivity getStartActivity(NetworkService networkService, StructureServi
 ```
 First we get all structure and network elements we need, then we generate the activities, and finally we set the successor relationships. **Note**, that the execution of an activity is updating the tour context and the involved elements (means the vehicle or driver), so you could create invalid activity sequences. For example you could transport to "Node1" and then load a customer located at "Node3". If you create such an invalid sequence, the simulation will terminate with an exception during the try to execute the invalid sequence. So currently there is no check of invalidity before the simulation. **RVRPSimulator is not executing invalid sequences.** 
 
-So let's run our project as Java Application again. We can now start the simulation, but first we will only execute the simulation step-wise, to observe the changes in the system. Executing two steps corresponding to executing one activity. The first step prepares the activity (here we can expect exceptions, if we try to execute an invalid activity), the second step executes the activity. So let's execute two steps an see what happens:
+So let's run our project as Java Application again. We can now start the simulation, but first we will only execute the simulation step-wise, to observe the changes in the system. Executing two steps corrensponds to execute one activity. The first step prepares the activity (here we can expect exceptions, if we try to execute an invalid activity), the second step executes the activity. So let's execute two steps and see what happens:
 
 ![Behaviour, executed 2 steps.] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/07.behaviour1.png)  
 
