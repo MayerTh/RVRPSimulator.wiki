@@ -93,7 +93,7 @@ Now we can model the "behaviour" of our modeled vehicle to satisfy the customer 
 * Transport the remaining 2 to Customer4 at Node4 
 * Unload 2 at Customer4
 
-Let's create now two more methods in our class `StaticBehaviourProvider` which implements the interface `IStaticBehaviourProvider`. Dirst we create:
+Let's create now two more methods in our class `StaticBehaviourProvider` which implements the interface `IStaticBehaviourProvider`. First we create:
 
 ```java
 private IActivity getStartActivity(NetworkService networkService, StructureService structureService) throws BehaviourException {
