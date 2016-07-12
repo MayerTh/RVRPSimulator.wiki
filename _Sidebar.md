@@ -1,6 +1,7 @@
 1. [Home] (/MayerTh/RVRPSimulator/wiki/)
-2. [Simple example] (/MayerTh/RVRPSimulator/wiki/Simple-example)
-3. [Simple example, adding behaviour] (/MayerTh/RVRPSimulator/wiki/Simple-example,-adding-behaviour)
+2. [Getting started]
+   1. [Simple model] (/MayerTh/RVRPSimulator/wiki/Simple-example)
+   2. [Simple model, adding behaviour] (/MayerTh/RVRPSimulator/wiki/Simple-example,-adding-behaviour)
 3. [Documentation] (/MayerTh/RVRPSimulator/wiki/Documentation)
    1. [RVRPSimulator model] (/MayerTh/RVRPSimulator/wiki/RVRPSimulator-model)
       2. [Network elements] (/MayerTh/RVRPSimulator/wiki/Network-elements)
@@ -9,7 +10,3 @@
       5. [Solution elements] (/MayerTh/RVRPSimulator/wiki/Solution-elements)
    2. [RVRPSimulator engine] (/MayerTh/RVRPSimulator/wiki/RVRPSimulator-engine)
 4. [RVRPSimulator Classification] (/MayerTh/RVRPSimulator/wiki/RVRPSimulator-Classification)
-5. [Getting started] (/MayerTh/RVRPSimulator/wiki/Getting-started)
-   1. [Create a model] (/MayerTh/RVRPSimulator/wiki/Create-a-model)
-   2. [Add solver/optimizer] (/MayerTh/RVRPSimulator/wiki/Add-solver-optimizer)
-   3. [Run with visualization] (/MayerTh/RVRPSimulator/wiki/Run-with-visualization)
