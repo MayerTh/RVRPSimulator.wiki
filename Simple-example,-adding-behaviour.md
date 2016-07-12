@@ -96,7 +96,7 @@ Now we can model the "behaviour" of our modeled vehicle to satisfy the customer 
 Let's create now two more methods in our class `StaticBehaviourProvider` which implements the interface `IStaticBehaviourProvider`. First we create:
 
 ```java
-private IActivity getStartActivity(NetworkService networkService, StructureService structureService) throws BehaviourException {
+private IActivity getStartActivity(NetworkService networkService, StructureService structureService) {
     ...
 }
 ```
@@ -104,7 +104,7 @@ private IActivity getStartActivity(NetworkService networkService, StructureServi
 This will be the method which builds our activities (loading, unloading, transporting). Activities are organized in a successor relationships, so our tour only needs a start activity. The second method we create is following:
 
 ```java
-private List<ITour> getTours(NetworkService networkService, StructureService structureService) throws NetworkException, BehaviourException {
+private List<ITour> getTours(NetworkService networkService, StructureService structureService) {
     IVehicle vehicle = structureService.getVehicle("Vehicle1");
     IDriver driver = structureService.getDriver("Driver1");
     TourContext context = new TourContext(new Clock.Time(0.0), vehicle, driver);
@@ -122,17 +122,9 @@ As you can see, in the method `getTours(...)` we create a `TourContext` first. T
 
 ```java
 public Behaviour provideBehavior(NetworkService networkService, StructureService structureService) {
-	try {
-		List<ITour> tours = getTours(networkService, structureService);
-		Behaviour behaviour = new Behaviour(tours);
-		return behaviour;
-	} catch (NetworkException e) {
-		e.printStackTrace();
-		throw new RuntimeException("Can not build the model behaviour because of NetworkException.");
-	} catch (BehaviourException e) {
-		e.printStackTrace();
-		throw new RuntimeException("Can not build the model behaviour because of BehaviourException.");
-	}
+	List<ITour> tours = getTours(networkService, structureService);
+	Behaviour behaviour = new Behaviour(tours);
+	return behaviour;
 }
 ```
 
@@ -144,10 +136,10 @@ TransportActivity activity2 = new TransportActivity(new TransportJob(node1));
 UnloadActivity activity3 = new UnloadActivity(new LoadUnloadJob(storableParameters, 2, customer1));
 ```
 
-The activities are instantiated with an implementation of the interface `IJob`. There are only two different jobs: `LoadUnloadJob`, models unloading and unloading and is defined with parameters what to load/unload (`storableParameters`), with an amount to load/unload (`4`), and with the loading partner (`depot`). The transport job is instantiated with the transport target already. In the following there is the whole code for the activity generation. 
+The activities are instantiated with an implementation of the interface `IJob`. There are only two different jobs: `LoadUnloadJob`, modelling parameters for loading and unloading, and `TransportJob`, modelling parameters for transportation. In the following there is the complete code for the activity generation. 
 
 ```java
-private IActivity getStartActivity(NetworkService networkService, StructureService structureService) throws BehaviourException {
+private IActivity getStartActivity(NetworkService networkService, StructureService structureService){
 		
 	// Network and structure elements we need we are getting from the services.
 	StorableParameters storableParameters = structureService.getStorableparameters().get(0);
