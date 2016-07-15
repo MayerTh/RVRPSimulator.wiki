@@ -184,7 +184,7 @@ private IActivity getStartActivity(NetworkService networkService, StructureServi
 ```
 First we get all structure and network elements we need, then we generate the activities, and finally we set the successor relationships. **Note**, that the execution of an activity is updating the tour context and the involved elements (means the vehicle or driver), so you could create invalid activity sequences. For example you could transport to "Node1" and then load a customer located at "Node3". If you create such an invalid sequence, the simulation will terminate with an exception during the try to execute the invalid sequence. So currently there is no check of invalidity before the simulation. **RVRPSimulator is not executing invalid sequences.** 
 
-**Note**, that there is a very more generic way to access the vehicle routing problem parameters. For exmaple the orders from the customers can be accessed with the following method. All simultion model elements with storage are also implementing the interface `IVRPSimulationModelStructureElementWithStorage`, which helps you to access information about free, maximum or current capacity of the element.
+**Note**, that there are very more generic ways to access the vehicle routing problem parameters. For exmaple the orders from the customers can be accessed with the following method. All simultion model elements with storage are also implementing the interface `IVRPSimulationModelStructureElementWithStorage`, which helps you to access information about free, maximum or current capacity of the element.
 
 ```java
 public interface IStaticCustomer extends ICustomer {
