@@ -254,15 +254,16 @@ private Structure getStructure(Network network) {
 ```
 ![First depot] (https://github.com/MayerTh/RVRPSimulator/blob/master/vrpsim-examples/example/05.depot.png)
 
-The modeling of the customers is similar. Except that we model now a consumption of goods by defining an `UncertainParameterContainer`. Following code shows the instantiating of `UncertainParamters` with one container. The container is instantiating with `StorableParameters` to describe which kind of goods are consumed and two implementations of 'IDistributionFunction'. We just modeled the demand of the customer, means 2 pizza cartons are consumed to the simulation time 500. 
+The modeling of the customers is similar. Except that we model now a consumption of goods by defining an `UncertainParameterContainer`. Following code shows the instantiating of `UncertainParamters` with one container. The container is instantiating with `StorableParameters` to describe which kind of goods are ordered and three implementations of 'IDistributionFunction'. The amount of goods ordered is 2, the earliest time the delivery can happens is at simulation time 0 and the latest time is simulation time 500. Since we use the implementation `StaticCustomerWithConsumption` of `ICustomer`, not only the described `Order` is generated, the amount of ordered goods is also consumed at simulation time 500. 
 
 ```java
 UncertainParamters consumptionParameters = new UncertainParamters(
-    new UncertainParamters.UncertainParameterContainer(
-        this.storableParameters,
-        new DeterministicDistributionFunction(2.0) /*cunsumption number*/,
-        new DeterministicDistributionFunction(500.0) /*cunsumption start*/)
-);
+     new UncertainParamters.UncertainParameterContainer(
+          this.storableParameters, 
+          new DeterministicDistributionFunction(2.0) /* consumption number */,
+          new DeterministicDistributionFunction(0.0) /* earliest due date */,
+          new DeterministicDistributionFunction(500.0) /* latest due date */,
+          false /* is cyclic */));
 ```
 
 The rest of the code to generate the 4 customers, which similar to the creation of the depot, is as follows. Note that I also created a new method `getCustomer(Network network)`.
@@ -274,13 +275,14 @@ private List<ICustomer> getCustomer(Network network) {
     for (int i = 1; i <= 4; i++) {
         VRPSimulationModelElementParameters elementParameters = new VRPSimulationModelElementParameters("Customer" + i, 1);
         VRPSimulationModelStructureElementParameters structureElementParameters = new VRPSimulationModelStructureElementParameters(network.getNetworkService().getNetworkElement("Node" + i));
-
+        
         UncertainParamters consumptionParameters = new UncertainParamters(
             new UncertainParamters.UncertainParameterContainer(
-                this.storableParameters,
-                new DeterministicDistributionFunction(2.0) /*cunsumption number*/,
-                new DeterministicDistributionFunction(500.0) /*cunsumption start*/)
-        );
+                this.storableParameters, 
+                new DeterministicDistributionFunction(2.0) /* consumption number */,
+                new DeterministicDistributionFunction(0.0) /* earliest due date */,
+                new DeterministicDistributionFunction(500.0) /* latest due date */,
+                false /* is cyclic */));
 
         // We create our first compartment where we can store
         CanStoreParameters cartonStorageParameters = new CanStoreParameters(
@@ -291,7 +293,7 @@ private List<ICustomer> getCustomer(Network network) {
         ICanStore cartonStorage = new Compartment(cartonStorageParameters);
         DefaultStorageManager storageManager = new DefaultStorageManager(new DefaultStorage(cartonStorage));
 
-        DefaultCustomer defaultCustomer = new DefaultCustomer(elementParameters, structureElementParameters, consumptionParameters, storageManager);
+        StaticCustomerWithConsumption defaultCustomer = new StaticCustomerWithConsumption(elementParameters, structureElementParameters, consumptionParameters, storageManager);
 			
         customers.add(defaultCustomer);
     }
