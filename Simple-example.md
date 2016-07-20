@@ -228,9 +228,10 @@ private List<IDepot> getDepots(Network network) {
         new StorableGenerator(this.storableParameters));
     ICanStore cartonStorage = new Compartment(cartonStorageParameters);
     DefaultStorageManager storageManager = new DefaultStorageManager(new DefaultStorage(cartonStorage));
+    ITimeFunction serviceTimeFunction = new DeterministicTimeFunction(10.0);
 
     // The depot
-    IDepot depot = new SourceDepot(vrpSimulationModelElementParameters,vrpSimulationModelStructureElementParameters, arrivalParameters, storageManager);
+    IDepot depot = new SourceDepot(vrpSimulationModelElementParameters,vrpSimulationModelStructureElementParameters, arrivalParameters, storageManager, serviceTimeFunction);
 
     // Return a list with our depot.
     List<IDepot> depots = new ArrayList<IDepot>();
@@ -240,7 +241,8 @@ private List<IDepot> getDepots(Network network) {
 ```
 The fist two lines are defining the general parameters for the depot, means the depot id (every simulation model element has to have one), the priority, and the location. We get the location with the help of the node id (here "Node5") from the `Network` with the help of the `NetworkService`. 
 
-Let's have a look at the `UncertainParamters`, which can carry several `UncertainParameterContainer`. These containers hold three distribution functions, one to define a start time, one to define a cycle time and the last one to define an amount. A distribution function can also be a deterministic value. But we would like to have a depot from type `SourceDepot`, so we would not like to model an cyclic arrival from goods with uncertain characteristics at this depot. But our depot needs a storage, actually not only a storage, it needs a `StorageManager`, which organizes a storage. The depot itself acts only as interface in front of the storage. RVRPSimulator provides the class `Compartment`, which have to be instantiated with `CanStoreParameters`. More about the storage concept you can find in the [documentation] (https://github.com/MayerTh/RVRPSimulator/wiki/Structure-elements).
+Let's have a look at the `UncertainParamters`, which can carry several `UncertainParameterContainer`. These containers hold three distribution functions, one to define a start time, one to define a cycle time and the last one to define an amount. A distribution function can also be a deterministic value. But we would like to have a depot from type `SourceDepot`, so we would not like to model an cyclic arrival from goods with uncertain characteristics at this depot. But our depot needs a storage, actually not only a storage, it needs a `StorageManager`, which organizes a storage. The depot itself acts only as interface in front of the storage. RVRPSimulator provides the class `Compartment`, which have to be instantiated with `CanStoreParameters`. More about the storage concept you can find in the [documentation] (https://github.com/MayerTh/RVRPSimulator/wiki/Structure-elements). The depot also needs an implementation of the interface `ITimeFunction`, it is used to calculate the time a vehicle spent by loading at the depot. Let's say the service time at a depot is always 10.
+
 We can update our `getStructure(Network network)` method now as follows, and start our project as Java Application. The depot is visualized at node 5 now. **Note**, that '~' visualizes, that you have an infinite amount of storage and storables.
 ```java
 private Structure getStructure(Network network) {
@@ -292,8 +294,9 @@ private List<ICustomer> getCustomer(Network network) {
             new StorableGenerator(this.storableParameters));
         ICanStore cartonStorage = new Compartment(cartonStorageParameters);
         DefaultStorageManager storageManager = new DefaultStorageManager(new DefaultStorage(cartonStorage));
+        ITimeFunction serviceTime = new DeterministicTimeFunction(10.0);
 
-        StaticCustomerWithConsumption defaultCustomer = new StaticCustomerWithConsumption(elementParameters, structureElementParameters, consumptionParameters, storageManager);
+        StaticCustomerWithConsumption defaultCustomer = new StaticCustomerWithConsumption(elementParameters, structureElementParameters, consumptionParameters, storageManager, serviceTime);
 			
         customers.add(defaultCustomer);
     }
