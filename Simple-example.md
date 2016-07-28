@@ -151,7 +151,7 @@ Before we can start our application again to visualize our created model network
          List<IVehicle> vehicles, List<IDriver> drivers, List<IOccasionalDriver> occasionalDrivers)
 ```
 
-As you can see, to create the structure of our simulation model we have to define all structure elements existing in our problem to simulate. But let's concentrate on these `StorableParameters` frist. `StorableParameters` are characterizing any `IStorable` existing. An `IStorable` is the representation of a good transported in our system. Let's have a look at following code:
+As you can see, to create the structure of our simulation model we have to define all structure elements existing in our problem to simulate. But let's concentrate on these `StorableParameters` first. `StorableParameters` are characterizing any `IStorable` existing. An `IStorable` is the representation of a good transported in our system. Let's have a look at following code:
 
 ```java
      private final CanStoreType canStoreType = new CanStoreType("pizza-carton-storage"); //1
