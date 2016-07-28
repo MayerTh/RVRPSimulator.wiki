@@ -265,7 +265,7 @@ UncertainParamters consumptionParameters = new UncertainParamters(
           new DeterministicDistributionFunction(2.0) /* consumption number */,
           new DeterministicDistributionFunction(0.0) /* earliest due date */,
           new DeterministicDistributionFunction(500.0) /* latest due date */,
-          false /* is cyclic */));
+          false, /* adapt DueDates to simulation time */ false /* is cyclic */));
 ```
 
 The rest of the code to generate the 4 customers, which similar to the creation of the depot, is as follows. Note that I also created a new method `getCustomer(Network network)`.
@@ -284,7 +284,7 @@ private List<ICustomer> getCustomer(Network network) {
                 new DeterministicDistributionFunction(2.0) /* consumption number */,
                 new DeterministicDistributionFunction(0.0) /* earliest due date */,
                 new DeterministicDistributionFunction(500.0) /* latest due date */,
-                false /* is cyclic */));
+                false, /* adapt DueDates to simulation time */ false /* is cyclic */));
 
         // We create our first compartment where we can store
         CanStoreParameters cartonStorageParameters = new CanStoreParameters(
